@@ -44,6 +44,18 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 }
 .fsbtn b{font-size:1rem;}
 .hbtns{display:flex;gap:.35rem;flex:0 0 auto;}
+.gpsbar{
+  width:100%;margin-top:.6rem;display:flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:.7rem;padding:.45rem .65rem;cursor:pointer;font-family:inherit;
+  color:#dbe7fa;font-size:.78rem;font-weight:700;text-align:left;
+}
+.gpsbar:active{background:rgba(255,255,255,.2);}
+.gps-ico{font-size:.85rem;line-height:1;flex:0 0 auto;}
+.gps-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gps-arrow{opacity:.6;}
+.gpsbar.busy .gps-ico{animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:.35;}}
 #reloadBtn.spin b{display:inline-block;animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 .dday{display:flex;align-items:baseline;gap:.5rem;margin-top:.9rem;}
@@ -79,15 +91,28 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 .fl-dir{font-size:.8rem;font-weight:800;color:#2a3550;margin-bottom:.4rem;}
 
 /* weather */
-.wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
-.wx{background:#f7faff;border:1px solid var(--line);border-radius:.85rem;padding:.6rem .7rem;}
-.wx.now{background:#fff8e8;border-color:#f0cf94;}
-.wx-city{font-size:.88rem;font-weight:800;display:flex;align-items:center;gap:.3rem;}
-.wx-now{font-size:.62rem;font-weight:900;color:#b5761a;background:#ffe6b8;padding:.05rem .35rem;border-radius:.4rem;}
-.wx-main{display:flex;align-items:center;gap:.35rem;margin-top:.15rem;}
-.wx-ico{font-size:1.3rem;line-height:1;}
-.wx-temp{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
-.wx-sub{font-size:.72rem;color:var(--ink2);line-height:1.45;margin-top:.1rem;}
+.wx-grid{display:flex;flex-direction:column;gap:.15rem;}
+.wx{display:flex;align-items:center;gap:.32rem;padding:.5rem .1rem;
+  border-bottom:1px solid #eef2f8;font-size:.9rem;flex-wrap:wrap;}
+.wx:last-child{border-bottom:0;}
+.wx.now{background:#fff8e8;border-radius:.5rem;padding-left:.4rem;padding-right:.4rem;}
+.wx-city{flex:0 0 3.7rem;font-weight:900;color:#2a3550;font-size:.92rem;}
+.wx-ico{font-size:1.05rem;line-height:1;}
+.wx-temp{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.5rem;font-size:1rem;}
+.wx-mini{font-size:.86rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.wx-mini b{font-weight:800;color:#4a5c80;margin-right:.1rem;font-size:.8rem;}
+.wx-mini i{font-style:normal;color:#8a99b6;font-weight:700;}
+.wx-mini u{text-decoration:none;color:#2f6bd8;font-weight:800;font-size:.78rem;margin-left:.15rem;}
+.wx-mini2{color:#6b7c9c;}
+.wx-tip{font-size:.74rem;font-weight:800;padding:.12rem .4rem;border-radius:.4rem;
+  white-space:nowrap;letter-spacing:-.01em;}
+.wx-alert{background:#e8f1ff;border:1.5px solid #b9d4ff;color:#12447f;border-radius:.6rem;
+  padding:.55rem .7rem;font-size:.85rem;font-weight:800;line-height:1.45;margin-bottom:.45rem;}
+.wx-tip.rain,.wx-tip.rain2{background:#e6f0ff;color:#1c5ec4;border:1px solid #c8dcff;}
+.wx-tip.snow{background:#eaf4ff;color:#20609e;border:1px solid #cfe6ff;}
+.wx-tip.cold{background:#eaf1f8;color:#3b5a7a;border:1px solid #d5e2ee;}
+.wx-tip.hot{background:#fff0e6;color:#c2551c;border:1px solid #ffd9c0;}
+.wx-tip.gap{background:#fff6e0;color:#8a6512;border:1px solid #ffe6ae;}
 .wx-cond{font-size:.76rem;font-weight:700;color:var(--ink2);margin-left:.15rem;}
 .wx-days{margin-top:.45rem;border-top:1px dashed #e0e8f3;padding-top:.4rem;display:flex;flex-direction:column;gap:.28rem;}
 .wx-day{display:flex;align-items:center;gap:.3rem;font-size:.76rem;}
@@ -241,6 +266,11 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
         <div class="dt" id="dateEU">-</div>
       </div>
     </div>
+    <button class="gpsbar" id="gpsBar">
+      <span class="gps-ico">📍</span>
+      <span class="gps-txt" id="gpsTxt">내 위치 날씨 보기</span>
+      <span class="gps-ico gps-arrow">›</span>
+    </button>
   </div>
 </header>
 
@@ -828,6 +858,34 @@ const WX = {
   85:["🌨","소나기 눈"],86:["❄️","강한 눈"],
   95:["⛈","천둥번개"],96:["⛈","천둥번개"],99:["⛈","천둥번개"]
 };
+/* 날씨에 따라 챙길 것 안내 */
+function wxAdvice(o){
+  const tips = [];
+  const rain1 = (o.pc !== null && o.pc >= 50) || (o.wc >= 51 && o.wc <= 67) || (o.wc >= 80 && o.wc <= 82);
+  const rain2 = (o.pc2 !== null && o.pc2 >= 50) || (o.wc2 >= 51 && o.wc2 <= 67) || (o.wc2 >= 80 && o.wc2 <= 82);
+  const snow  = (o.wc >= 71 && o.wc <= 77) || (o.wc2 >= 71 && o.wc2 <= 77);
+
+  if (snow)               tips.push({k:"snow", t:"눈 · 미끄럼 조심"});
+  else if (rain1 && rain2) tips.push({k:"rain", t:"오늘·내일 비 · 우산 챙기기"});
+  else if (rain1)          tips.push({k:"rain", t:"오늘 비 · 우산 챙기기"});
+  else if (rain2)          tips.push({k:"rain2", t:"내일 비 · 우산 챙기기"});
+
+  const hiMax = Math.max(o.hi === null ? -99 : o.hi, o.hi2 === null ? -99 : o.hi2);
+  const loMin = Math.min(o.lo === null ? 99 : o.lo, o.lo2 === null ? 99 : o.lo2);
+
+  const isCold = loMin <= 7;
+  if (loMin <= -1)      tips.push({k:"cold", t:"영하 · 두꺼운 겉옷"});
+  else if (loMin <= 7)  tips.push({k:"cold", t:"쌀쌀 · 겉옷 챙기기"});
+  else if (hiMax >= 28) tips.push({k:"hot", t:"더움 · 얇게 입기"});
+
+  // 추울 때는 겉옷 안내가 이미 있으니 일교차 안내를 겹쳐 띄우지 않는다
+  if (!isCold && hiMax >= 18 && loMin <= 12) tips.push({k:"gap", t:"일교차 큼 · 겉옷"});
+
+  const seen = {}, out = [];
+  tips.forEach(x=>{ if(!seen[x.t]){ seen[x.t]=1; out.push(x); } });
+  return out.slice(0,2);
+}
+
 const wxInfo = c => WX[c] || ["🌡","-"];
 
 function todayCity(){
@@ -872,6 +930,7 @@ async function loadWeather(){
     const base = tripDay >= 0 ? DAYS[tripDay].date : TRIP.start;
     const nowCity = todayCity();
 
+    const rainNotes = [];
     box.innerHTML = '<div class="wx-grid">' + CITIES.map((c,i)=>{
       const d = data[i];
       if(!d || !d.current) return "";
@@ -895,45 +954,121 @@ async function loadWeather(){
       const [icoT, txtT] = wxInfo(wc2);
       const isNow = nowCity && c.name === nowCity;
       const n2 = (d.daily && d.daily.time && d.daily.time[di+1]) ? d.daily.time[di+1] : "";
-      const n2label = n2 ? (Number(n2.slice(5,7)) + "/" + Number(n2.slice(8,10))) : "내일";
+      const n2label = "내일";
+      const tips = wxAdvice({pc:pc, pc2:pc2, wc:wc, wc2:wc2, hi:hi, hi2:hi2, lo:lo, lo2:lo2, temp:cur.temperature_2m});
+      const rt = tips.find(a=>a.k==="rain"||a.k==="rain2"||a.k==="snow");
+      if (rt) rainNotes.push({city:c.name, when: rt.k==="rain" ? "오늘" : (rt.k==="rain2" ? "내일" : "오늘"), snow: rt.k==="snow"});
 
       return `
         <div class="wx${isNow?" now":""}">
-          <div class="wx-city">${c.name}${isNow?'<span class="wx-now">오늘 여기</span>':''}</div>
-
-          <div class="wx-main">
-            <span class="wx-ico">${ico}</span>
-            <span class="wx-temp">${Math.round(cur.temperature_2m)}°</span>
-            <span class="wx-cond">${txt}</span>
-          </div>
-
-          <div class="wx-days">
-            <div class="wx-day">
-              <span class="wx-dl">오늘</span>
-              <span class="wx-di">${icoD}</span>
-              <span class="wx-dt">${hi===null?"-":Math.round(hi)}°<i>/${lo===null?"-":Math.round(lo)}°</i></span>
-              ${pc!==null?`<span class="wx-dp">비 ${pc}%</span>`:""}
-            </div>
-            <div class="wx-day">
-              <span class="wx-dl">${n2label}</span>
-              <span class="wx-di">${icoT}</span>
-              <span class="wx-dt">${hi2===null?"-":Math.round(hi2)}°<i>/${lo2===null?"-":Math.round(lo2)}°</i></span>
-              ${pc2!==null?`<span class="wx-dp">비 ${pc2}%</span>`:""}
-            </div>
-          </div>
+          <span class="wx-city">${c.name}</span>
+          <span class="wx-ico">${ico}</span>
+          <span class="wx-temp">${Math.round(cur.temperature_2m)}°</span>
+          <span class="wx-mini"><b>오늘</b> ${hi===null?"-":Math.round(hi)}°<i>/${lo===null?"-":Math.round(lo)}°</i>${pc!==null?'<u>'+pc+'%</u>':""}</span>
+          <span class="wx-mini wx-mini2"><b>내일</b> ${hi2===null?"-":Math.round(hi2)}°<i>/${lo2===null?"-":Math.round(lo2)}°</i>${pc2!==null?'<u>'+pc2+'%</u>':""}</span>
+          ${tips.map(a=>`<span class="wx-tip ${a.k}">${a.t}</span>`).join("")}
         </div>`;
     }).join("") + "</div>";
+
+    // 비·눈이 오는 곳을 맨 위에 한 줄로 강조
+    if (rainNotes.length){
+      const ra = rainNotes.filter(n=>!n.snow), sn = rainNotes.filter(n=>n.snow);
+      const bits = [];
+      // 같은 날짜끼리 묶어 한 번만 표기 (예: "내일 비 · 로마, 피렌체, …")
+      ["오늘","내일"].forEach(w=>{
+        const cs = ra.filter(n=>n.when===w).map(n=>n.city);
+        if (cs.length) bits.push((w==="오늘" ? "☂️ 오늘 비" : "☂️ 내일 비") + " · " + cs.join(", "));
+      });
+      if (bits.length) bits.unshift("우산 챙기세요");
+      if (sn.length) bits.push("❄️ 눈 · " + sn.map(n=>n.city).join(", "));
+      box.innerHTML = '<div class="wx-alert">' + bits.join("<br>") + '</div>' + box.innerHTML;
+    }
 
     // 받아 둔 값을 저장해 두면 다음부터는 데이터 없이도 보인다
     try{ localStorage.setItem("wxCache", JSON.stringify({at:Date.now(), html: box.innerHTML})); }catch(e){}
 
     const t = new Date();
-    note.textContent = "맨 윗줄은 지금 기온, 아래 두 줄은 " +
-      (tripDay>=0 ? "오늘·내일" : "출발일·다음 날") +
-      " 최고/최저입니다 (" + pad(t.getHours()) + ":" + pad(t.getMinutes()) + " 기준)";
+    note.textContent = "현재 기온 · 최고/최저 · 강수확률  (" + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ")";
   } catch(e){
     box.innerHTML = '<div class="err">날씨를 불러오지 못했어요. 다시 눌러 주세요.</div>';
   }
+}
+
+/* =========================================================
+   GPS 현재 위치 날씨 (헤더, 누를 때만)
+   ========================================================= */
+const GPS_KEY = "gpsWx";
+let gpsBusy = false;
+
+function gpsShowSaved(){
+  try{
+    const raw = localStorage.getItem(GPS_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && o.text) document.getElementById("gpsTxt").textContent = o.text;
+  }catch(e){}
+}
+
+async function gpsWeather(){
+  if (gpsBusy) return;
+  const bar = document.getElementById("gpsBar");
+  const txt = document.getElementById("gpsTxt");
+
+  if (!navigator.geolocation){
+    txt.textContent = "이 브라우저에서는 위치를 못 씁니다";
+    return;
+  }
+
+  gpsBusy = true;
+  bar.classList.add("busy");
+  txt.textContent = "위치 확인 중…";
+
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    try{
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+
+      // 1) 위치 이름 (한국어)
+      let place = "";
+      try{
+        const gr = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" +
+          lat + "&longitude=" + lon + "&localityLanguage=ko", {cache:"no-store"});
+        if (gr.ok){
+          const g = await gr.json();
+          place = g.city || g.locality || g.principalSubdivision || g.countryName || "";
+        }
+      }catch(e){}
+
+      // 2) 그 지점 날씨
+      const wr = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+        "&longitude=" + lon +
+        "&current=temperature_2m,weather_code" +
+        "&daily=temperature_2m_max,temperature_2m_min,weather_code" +
+        "&timezone=auto&forecast_days=2", {cache:"no-store"});
+      if (!wr.ok) throw new Error("wx " + wr.status);
+      const w = await wr.json();
+      const cur = w.current || {};
+      const [ico, cond] = wxInfo(cur.weather_code);
+      const hi = w.daily ? w.daily.temperature_2m_max[0] : null;
+      const lo = w.daily ? w.daily.temperature_2m_min[0] : null;
+
+      const label = place ? place + " " : "내 위치 ";
+      const text = label + Math.round(cur.temperature_2m) + "° " + ico + " " + cond +
+        (hi !== null ? " · " + Math.round(hi) + "°/" + Math.round(lo) + "°" : "");
+
+      txt.textContent = text;
+      try{ localStorage.setItem(GPS_KEY, JSON.stringify({text: text, at: Date.now()})); }catch(e){}
+    }catch(e){
+      txt.textContent = "날씨를 못 불러왔어요 · 다시 누르기";
+    }finally{
+      gpsBusy = false;
+      bar.classList.remove("busy");
+    }
+  }, (err)=>{
+    gpsBusy = false;
+    bar.classList.remove("busy");
+    if (err && err.code === 1) txt.textContent = "위치 권한이 꺼져 있어요 · 켜고 다시";
+    else txt.textContent = "위치를 못 찾았어요 · 다시 누르기";
+  }, { enableHighAccuracy:false, timeout:12000, maximumAge:300000 });
 }
 
 /* =========================================================
@@ -1319,6 +1454,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     loadFx();
   });
   loadFxCache();
+
+  // GPS 날씨: 저장된 값만 먼저 보여 주고, 누를 때만 위치를 잡는다
+  gpsShowSaved();
+  document.getElementById("gpsBar").addEventListener("click", gpsWeather);
 
   // 계산기 입력
   ["fxAmt","fxFrom","fxTo"].forEach(id=>{
