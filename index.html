@@ -87,6 +87,15 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 .wx-ico{font-size:1.3rem;line-height:1;}
 .wx-temp{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
 .wx-sub{font-size:.72rem;color:var(--ink2);line-height:1.45;margin-top:.1rem;}
+.wx-cond{font-size:.76rem;font-weight:700;color:var(--ink2);margin-left:.15rem;}
+.wx-days{margin-top:.45rem;border-top:1px dashed #e0e8f3;padding-top:.4rem;display:flex;flex-direction:column;gap:.28rem;}
+.wx-day{display:flex;align-items:center;gap:.3rem;font-size:.76rem;}
+.wx-dl{flex:0 0 2.1rem;font-weight:800;color:#4a5c80;}
+.wx-di{font-size:.95rem;line-height:1;}
+.wx-dt{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.wx-dt i{font-style:normal;font-weight:600;color:#8a99b6;}
+.wx-dp{margin-left:auto;font-size:.68rem;font-weight:700;color:#2f6bd8;background:#eaf1ff;
+  padding:.05rem .35rem;border-radius:.35rem;}
 
 /* tabs */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);
@@ -174,6 +183,26 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 .foot{text-align:center;font-size:.72rem;color:#9aa8c2;padding:1.4rem 0 .5rem;}
 .loading{color:var(--ink2);font-size:.85rem;padding:.3rem 0;}
 .err{color:#b34a2a;font-size:.85rem;}
+.fx-grid{display:flex;flex-direction:column;gap:.35rem;}
+.fx-line{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;
+  padding:.5rem .1rem;border-bottom:1px solid #eef2f8;}
+.fx-line:last-child{border-bottom:0;}
+.fx-name{font-size:.88rem;font-weight:800;color:#2a3550;}
+.fx-name small{font-weight:600;color:var(--ink2);font-size:.72rem;margin-left:.25rem;}
+.fx-val{font-size:1.02rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.fx-calc{display:flex;flex-direction:column;gap:.5rem;}
+.fx-row{display:flex;gap:.4rem;align-items:center;}
+.fx-in,.fx-out{flex:1;min-width:0;font-family:inherit;font-size:1.15rem;font-weight:800;
+  padding:.6rem .7rem;border:1px solid var(--line);border-radius:.7rem;background:#f8fafd;
+  color:var(--ink);font-variant-numeric:tabular-nums;}
+.fx-out{background:#eef4ff;border-color:#d6e3fa;color:var(--accent);text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fx-sel{flex:0 0 8.6rem;font-family:inherit;font-size:.85rem;font-weight:700;
+  padding:.6rem .4rem;border:1px solid var(--line);border-radius:.7rem;background:#fff;color:var(--ink);}
+.fx-swaprow{display:flex;justify-content:center;margin:-.15rem 0;}
+.fx-swap{border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;
+  font-size:.78rem;font-weight:800;padding:.35rem .8rem;border-radius:99px;cursor:pointer;}
+.fx-hint{font-size:.75rem;color:var(--ink2);text-align:center;line-height:1.5;}
 .wx-idle{font-size:.85rem;color:var(--ink2);line-height:1.55;background:#f7faff;
   border:1px dashed #cfdcef;border-radius:.8rem;padding:.7rem .8rem;text-align:center;}
 .big-note{background:#fff8e8;border:1px solid #f2d9a8;border-radius:.8rem;padding:.7rem .8rem;
@@ -236,6 +265,41 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
     </div>
 
     <div class="card">
+      <div class="card-h">
+        <div class="card-t">환율</div>
+        <button class="btn-mini" id="btnFx">환율 보기</button>
+      </div>
+      <div id="fxBox"><div class="wx-idle">데이터를 아끼려고 <b>누를 때만</b> 불러옵니다.</div></div>
+      <div class="card-note" style="margin-top:.6rem" id="fxNote"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><div class="card-t">환율 계산기</div></div>
+      <div class="fx-calc">
+        <div class="fx-row">
+          <input class="fx-in" id="fxAmt" type="number" inputmode="decimal" value="100" min="0" step="any">
+          <select class="fx-sel" id="fxFrom">
+            <option value="EUR">유로 (EUR)</option>
+            <option value="CHF">스위스 프랑 (CHF)</option>
+            <option value="USD">달러 (USD)</option>
+            <option value="KRW">원 (KRW)</option>
+          </select>
+        </div>
+        <div class="fx-swaprow"><button class="fx-swap" id="fxSwap">⇅ 바꾸기</button></div>
+        <div class="fx-row">
+          <div class="fx-out" id="fxOut">—</div>
+          <select class="fx-sel" id="fxTo">
+            <option value="KRW">원 (KRW)</option>
+            <option value="EUR">유로 (EUR)</option>
+            <option value="CHF">스위스 프랑 (CHF)</option>
+            <option value="USD">달러 (USD)</option>
+          </select>
+        </div>
+        <div class="fx-hint" id="fxHint">환율을 먼저 불러오면 계산됩니다.</div>
+      </div>
+    </div>
+
+    <div class="card">
       <div class="card-h"><div class="card-t">오늘 일정</div></div>
       <div id="nowBox"></div>
     </div>
@@ -283,10 +347,15 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
       <div class="sec-t">가족 연락처</div>
       <div class="crow">
         <div class="ico">👩</div>
-        <div class="txt"><div class="nm">딸 은진</div><div class="ds">한국</div></div>
-        <a class="call alt" href="tel:">저장</a>
+        <div class="txt"><div class="nm">김은진</div><div class="ds">010-2951-2937 · 한국</div></div>
+        <a class="call" href="tel:01029512937">전화</a>
       </div>
-      <div class="card-note" style="margin-top:.5rem">전화번호는 은진님께 받아 넣을게요.</div>
+      <div class="crow">
+        <div class="ico">👧</div>
+        <div class="txt"><div class="nm">김은비</div><div class="ds">010-9471-2937 · 한국</div></div>
+        <a class="call" href="tel:01094712937">전화</a>
+      </div>
+      <div class="card-note" style="margin-top:.6rem">번호를 누르면 바로 걸립니다. 한국과는 8시간 차이가 나니 현지 아침·저녁에 통화하면 좋아요.</div>
     </div>
 
     <div class="card">
@@ -809,21 +878,48 @@ async function loadWeather(){
       const days = d.daily ? d.daily.time : [];
       let di = days.indexOf(base);
       if(di < 0) di = 0;
-      const hi = d.daily ? d.daily.temperature_2m_max[di] : null;
-      const lo = d.daily ? d.daily.temperature_2m_min[di] : null;
-      const pc = d.daily && d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[di] : null;
+
+      const g = (arr, k) => (d.daily && arr && arr[di+k] !== undefined) ? arr[di+k] : null;
+      const hi  = g(d.daily && d.daily.temperature_2m_max, 0);
+      const lo  = g(d.daily && d.daily.temperature_2m_min, 0);
+      const pc  = g(d.daily && d.daily.precipitation_probability_max, 0);
+      const wc  = g(d.daily && d.daily.weather_code, 0);
+      const hi2 = g(d.daily && d.daily.temperature_2m_max, 1);
+      const lo2 = g(d.daily && d.daily.temperature_2m_min, 1);
+      const pc2 = g(d.daily && d.daily.precipitation_probability_max, 1);
+      const wc2 = g(d.daily && d.daily.weather_code, 1);
+
       const [ico,txt] = wxInfo(cur.weather_code);
-      const [icoD] = wxInfo(d.daily ? d.daily.weather_code[di] : cur.weather_code);
+      const [icoD]  = wxInfo(wc);
+      const [icoT, txtT] = wxInfo(wc2);
       const isNow = nowCity && c.name === nowCity;
+      const n2 = (d.daily && d.daily.time && d.daily.time[di+1]) ? d.daily.time[di+1] : "";
+      const n2label = n2 ? (Number(n2.slice(5,7)) + "/" + Number(n2.slice(8,10))) : "내일";
+
       return `
         <div class="wx${isNow?" now":""}">
-          <div class="wx-city">${c.name}${isNow?'<span class="wx-now">오늘</span>':''}</div>
+          <div class="wx-city">${c.name}${isNow?'<span class="wx-now">오늘 여기</span>':''}</div>
+
           <div class="wx-main">
             <span class="wx-ico">${ico}</span>
             <span class="wx-temp">${Math.round(cur.temperature_2m)}°</span>
+            <span class="wx-cond">${txt}</span>
           </div>
-          <div class="wx-sub">${txt}</div>
-          <div class="wx-sub">${icoD} ${hi===null?"-":Math.round(hi)}° / ${lo===null?"-":Math.round(lo)}°${pc!==null?" · 비 "+pc+"%":""}</div>
+
+          <div class="wx-days">
+            <div class="wx-day">
+              <span class="wx-dl">오늘</span>
+              <span class="wx-di">${icoD}</span>
+              <span class="wx-dt">${hi===null?"-":Math.round(hi)}°<i>/${lo===null?"-":Math.round(lo)}°</i></span>
+              ${pc!==null?`<span class="wx-dp">비 ${pc}%</span>`:""}
+            </div>
+            <div class="wx-day">
+              <span class="wx-dl">${n2label}</span>
+              <span class="wx-di">${icoT}</span>
+              <span class="wx-dt">${hi2===null?"-":Math.round(hi2)}°<i>/${lo2===null?"-":Math.round(lo2)}°</i></span>
+              ${pc2!==null?`<span class="wx-dp">비 ${pc2}%</span>`:""}
+            </div>
+          </div>
         </div>`;
     }).join("") + "</div>";
 
@@ -831,10 +927,134 @@ async function loadWeather(){
     try{ localStorage.setItem("wxCache", JSON.stringify({at:Date.now(), html: box.innerHTML})); }catch(e){}
 
     const t = new Date();
-    note.textContent = "위: 지금 기온 · 아래: " + (tripDay>=0?"오늘":"출발일") +
-      " 최고/최저 (" + pad(t.getHours()) + ":" + pad(t.getMinutes()) + " 기준)";
+    note.textContent = "맨 윗줄은 지금 기온, 아래 두 줄은 " +
+      (tripDay>=0 ? "오늘·내일" : "출발일·다음 날") +
+      " 최고/최저입니다 (" + pad(t.getHours()) + ":" + pad(t.getMinutes()) + " 기준)";
   } catch(e){
-    box.innerHTML = '<div class="err">날씨를 불러오지 못했어요. 새로고침을 눌러 주세요.</div>';
+    box.innerHTML = '<div class="err">날씨를 불러오지 못했어요. 다시 눌러 주세요.</div>';
+  }
+}
+
+/* =========================================================
+   환율 (유럽중앙은행 기준, frankfurter.dev)
+   ========================================================= */
+const FX_KEY = "fxCache";
+const FX_META = {
+  EUR: { name:"유로",       sub:"유로화",     flag:"🇪🇺" },
+  CHF: { name:"스위스 프랑", sub:"프랑",       flag:"🇨🇭" },
+  USD: { name:"미국 달러",   sub:"달러",       flag:"🇺🇸" },
+  KRW: { name:"대한민국 원", sub:"원",         flag:"🇰🇷" }
+};
+let FX = null;   // { EUR:1, KRW:..., CHF:..., USD:..., at:... }
+
+function loadFxCache(){
+  try{
+    const raw = localStorage.getItem(FX_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && o.rates){
+      FX = o;
+      if(!FX.EUR) FX.EUR = 1;
+      renderFx(); calcFx();
+    }
+  }catch(e){}
+}
+
+function renderFx(){
+  if(!FX) return;
+  const box = document.getElementById("fxBox");
+  const note = document.getElementById("fxNote");
+  const order = ["EUR","CHF","USD"];
+
+  box.innerHTML = '<div class="fx-grid">' + order.map(code=>{
+    const m = FX_META[code];
+    const perOne = FX.KRW / FX[code];       // 1 외화 = ? 원
+    const perWon = FX[code] / FX.KRW;       // 1원 = ? 외화
+    return `
+      <div class="fx-line">
+        <div class="fx-name">${m.flag} 1 ${code}<small>${m.name}</small></div>
+        <div class="fx-val">${fmt(perOne)} 원</div>
+      </div>
+      <div class="fx-line" style="border-bottom:1px solid #eef2f8;padding-top:0">
+        <div class="fx-name" style="font-weight:600;color:var(--ink2);font-size:.75rem">1,000원</div>
+        <div class="fx-val" style="font-size:.85rem;color:#5b6b8c">${fmt(perWon*1000, 2)} ${code}</div>
+      </div>`;
+  }).join("") + "</div>";
+
+  let label = "";
+  if (FX.date && /^\d{4}-\d{2}-\d{2}$/.test(FX.date)) {
+    label = Number(FX.date.slice(5,7)) + "/" + Number(FX.date.slice(8,10));
+  } else {
+    const d = new Date(FX.at);
+    label = (d.getMonth()+1) + "/" + d.getDate();
+  }
+  note.textContent = "유럽중앙은행 기준 " + label +
+    " 환율 · 실제 환전·카드 결제에는 수수료가 붙습니다";
+}
+
+function fmt(n, digits){
+  if (n === null || n === undefined || isNaN(n)) return "-";
+  if (digits !== undefined) return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  if (n >= 100) return Math.round(n).toLocaleString("ko-KR");
+  return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+async function loadFx(){
+  const box = document.getElementById("fxBox");
+  const note = document.getElementById("fxNote");
+  box.innerHTML = '<div class="loading">불러오는 중…</div>';
+  note.textContent = "";
+  try{
+    const r = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW,CHF,USD", {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const j = await r.json();
+    const rates = { EUR:1 };
+    ["KRW","CHF","USD"].forEach(k=>{ if(j.rates && j.rates[k]) rates[k] = j.rates[k]; });
+    if(!rates.KRW) throw new Error("no KRW");
+    FX = { rates: rates, at: Date.now(), date: j.date || "" };
+    // 계산기가 바로 쓰도록 최상위에도 펼쳐 둔다
+    FX.EUR = 1; FX.KRW = rates.KRW; FX.CHF = rates.CHF; FX.USD = rates.USD;
+    try{ localStorage.setItem(FX_KEY, JSON.stringify(FX)); }catch(e){}
+    renderFx();
+    calcFx();
+  }catch(e){
+    box.innerHTML = '<div class="err">환율을 불러오지 못했어요. 다시 눌러 주세요.</div>';
+  }
+}
+
+function calcFx(){
+  const amtEl = document.getElementById("fxAmt");
+  const fromEl = document.getElementById("fxFrom");
+  const toEl = document.getElementById("fxTo");
+  const outEl = document.getElementById("fxOut");
+  const hintEl = document.getElementById("fxHint");
+  if(!amtEl || !outEl) return;
+
+  if(!FX){
+    outEl.textContent = "—";
+    hintEl.textContent = "환율을 먼저 불러오면 계산됩니다. 위 환율 카드에서 '환율 보기'를 눌러 주세요.";
+    return;
+  }
+  const amt = parseFloat(amtEl.value);
+  const from = fromEl.value, to = toEl.value;
+  if(isNaN(amt)){ outEl.textContent = "—"; return; }
+
+  const a = FX[from], b = FX[to];
+  if(!a || !b){ outEl.textContent = "—"; return; }
+
+  const result = amt / a * b;   // 둘 다 EUR 기준
+  if(to === "KRW") outEl.textContent = Math.round(result).toLocaleString("ko-KR") + " 원";
+  else outEl.textContent = result.toFixed(2) + " " + to;
+
+  const one = 1 / a * b;
+  if (from === "KRW") {
+    // 원 → 외화는 1,000원 기준이 읽기 쉽다
+    const per1000 = 1000 / a * b;
+    hintEl.textContent = "1,000원 = " + per1000.toFixed(2) + " " + to;
+  } else if (to === "KRW") {
+    hintEl.textContent = "1 " + from + " = " + Math.round(one).toLocaleString("ko-KR") + " 원";
+  } else {
+    hintEl.textContent = "1 " + from + " = " + one.toFixed(3) + " " + to;
   }
 }
 
@@ -1091,6 +1311,25 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
   // 마지막으로 받아 둔 날씨가 있으면 그것만 보여 준다 (네트워크 요청 없음)
   showCachedWeather();
+
+  // 환율: 자동 호출하지 않고 버튼을 눌렀을 때만
+  document.getElementById("btnFx").addEventListener("click",()=>{
+    document.getElementById("btnFx").textContent = "새로고침";
+    loadFx();
+  });
+  loadFxCache();
+
+  // 계산기 입력
+  ["fxAmt","fxFrom","fxTo"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){ el.addEventListener("input", calcFx); el.addEventListener("change", calcFx); }
+  });
+  document.getElementById("fxSwap").addEventListener("click",()=>{
+    const f = document.getElementById("fxFrom");
+    const t = document.getElementById("fxTo");
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    calcFx();
+  });
 
   let last = TODAY;
   setInterval(()=>{
