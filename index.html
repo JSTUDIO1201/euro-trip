@@ -269,7 +269,7 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
     <div class="card">
       <div class="sec-t">챙길 것</div>
       <ul class="list">
-        <li>여권 (유효기간 6개월 이상)</li>
+        <li>여권 (출국일 기준 3개월 이상, 6개월 권장)</li>
         <li>유럽용 돼지코 어댑터 · 멀티탭</li>
         <li>상비약 (소화제·두통약·감기약)</li>
         <li>따뜻한 겉옷 · 목도리 · 장갑</li>
@@ -277,7 +277,15 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
         <li>현금 유로</li>
       </ul>
     </div>
-    <div class="foot">화면을 홈 화면에 추가하면 앱처럼 열려요.</div>
+    <div class="card">
+      <div class="sec-t">폰 홈 화면에 앱처럼 놓기</div>
+      <ul class="list">
+        <li><b>안드로이드</b> — 크롬이나 삼성인터넷으로 이 페이지를 연 뒤, 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>(또는 앱 설치)</li>
+        <li><b>아이폰</b> — 사파리로 연 뒤 아래 <b>공유 버튼</b> → <b>홈 화면에 추가</b></li>
+        <li>한 번 놓으면 다음부터는 아이콘만 눌러 바로 열립니다.</li>
+      </ul>
+    </div>
+    <div class="foot">노랑풍선 EWP2347-261208OZ01</div>
   </section>
 
 </main>
@@ -570,6 +578,23 @@ const AGENCY = [
 ];
 
 /* =========================================================
+   꼭 알아둘 것
+   ========================================================= */
+const NOTICES = [
+  "<b>유럽 입국 때 지문과 얼굴 사진을 찍습니다.</b> (EES · 2025년 10월부터 시행 중) 로마 공항에서 처음 하게 되고, 여권만 내면 직원이 순서대로 안내합니다. 줄이 길 수 있으니 짐 찾고 호텔 이동은 여유 있게 생각하세요.",
+  "유럽 여행 사전허가(ETIAS)는 <b>아직 시행 전</b>입니다. 지금 신청하거나 돈을 낼 필요가 없습니다. 신청하라고 돈을 요구하는 문자나 사이트는 사기입니다.",
+  "<b>크리스마스 마켓·대성당·기차역</b>처럼 사람 많은 곳에서는 소매치기를 조심하세요. 가방은 몸 앞쪽으로, 지갑은 바지 뒷주머니에 넣지 마세요.",
+  "유럽은 <b>112</b> 하나로 경찰·구급·소방이 모두 됩니다. 말이 안 통하면 한국 영사콜센터(24시간)로 전화하면 통역을 연결해 줍니다.",
+  "인천공항은 <b>제2터미널 3층</b>입니다. 아시아나 카운터는 G·H·J 구역이고 새벽 5시부터 열며, 국제선은 <b>출발 2시간 전</b> 도착을 권합니다.",
+  "여권 만료일을 출발 전에 꼭 확인하세요. 유럽은 <b>출국일 기준 3개월 이상</b> 남아야 하고, 여행사는 보통 6개월을 권합니다.",
+  "12월 13일 <b>융프라우 정상(해발 3,454m)</b>은 영하 10~20도입니다. 패딩·장갑·모자·선글라스와 미끄럽지 않은 신발을 꼭 챙기세요. 정상에서 숨이 차거나 머리가 아프면 서두르지 말고 천천히 움직이세요.",
+  "<b>가이드·기사 경비 1인 90유로</b>는 현지에서 따로 냅니다. 선택관광 6종을 모두 하면 <b>450유로</b>이고, 둘 다 <b>카드가 안 되고 유로 현금</b>만 됩니다.",
+  "환전은 <b>유로 70%, 스위스 프랑 30%</b> 정도가 좋습니다. 큰돈은 나눠서 보관하세요.",
+  "짐은 위탁 <b>23kg 1개</b>, 기내 <b>10kg 1개</b>까지입니다. 보조배터리는 기내에만 들고 탈 수 있어요.",
+  "바티칸에서 쓰는 수신기에 <b>AA 건전지 4개</b>와 이어폰이 필요합니다."
+];
+
+/* =========================================================
    날짜
    ========================================================= */
 function kstNow(){
@@ -580,7 +605,9 @@ function ymd(d){
   const p = x => String(x).padStart(2,"0");
   return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
 }
-const TODAY = ymd(kstNow());
+/* 오늘 날짜는 '지금 이 폰의 날짜'를 쓴다. 한국에 있을 땐 한국 날짜,
+   유럽에 가면 폰이 현지 시각으로 바뀌므로 그 나라 날짜가 그대로 '오늘'이 된다. */
+const TODAY = ymd(new Date());
 const WD = ["일","월","화","수","목","금","토"];
 const pad = n => String(n).padStart(2,"0");
 
@@ -830,7 +857,7 @@ function renderContacts(){
 /* =========================================================
    유의사항
    ========================================================= */
-const NOTICES = []; function renderNotices(){
+function renderNotices(){
   const el = document.getElementById("noticeList");
   if (el) el.innerHTML = NOTICES.map(n => "<li>" + n + "</li>").join("");
 }
@@ -874,14 +901,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   loadWeather();
   document.getElementById("btnWx").addEventListener("click",loadWeather);
 
-  // 안드로이드 '앱 설치'를 위해 서비스 워커 등록
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(function(){});
-  }
-
   let last = TODAY;
   setInterval(()=>{
-    const n = ymd(kstNow());
+    const n = ymd(new Date());
     if(n !== last){ last = n; location.reload(); }
   }, 60000);
 });
