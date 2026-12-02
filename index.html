@@ -830,7 +830,7 @@ function renderContacts(){
 /* =========================================================
    유의사항
    ========================================================= */
-function renderNotices(){
+const NOTICES = []; function renderNotices(){
   const el = document.getElementById("noticeList");
   if (el) el.innerHTML = NOTICES.map(n => "<li>" + n + "</li>").join("");
 }
