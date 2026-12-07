@@ -78,6 +78,23 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 .btn-mini{border:1px solid var(--line);background:#fff;color:var(--ink2);
   font-size:.78rem;font-weight:800;padding:.4rem .8rem;border-radius:99px;font-family:inherit;cursor:pointer;}
 
+/* 홈 화면에 추가 */
+.install-card{background:linear-gradient(135deg,#1f5fd0,#17325c);border:0;color:#fff;
+  box-shadow:0 6px 18px rgba(23,50,92,.28);}
+.install-card .card-t{color:#fff;font-size:1.06rem;}
+.install-card .card-note{color:#d5e3ff;}
+.install-btn{display:block;width:100%;margin-top:.75rem;border:0;border-radius:.85rem;
+  background:#fff;color:#17325c;font-size:1.02rem;font-weight:900;padding:.95rem;
+  font-family:inherit;cursor:pointer;letter-spacing:-.01em;}
+.install-btn:active{transform:scale(.985);}
+.install-ios{margin-top:.7rem;background:rgba(255,255,255,.14);border-radius:.85rem;
+  padding:.8rem .9rem;font-size:.86rem;line-height:1.7;color:#eaf1ff;}
+.install-ios b{color:#fff;}
+.install-share{display:inline-block;background:rgba(255,255,255,.22);border-radius:.4rem;
+  padding:0 .35rem;font-weight:800;}
+.install-close{position:absolute;top:.55rem;right:.7rem;background:none;border:0;color:#c9d9f7;
+  font-size:1.1rem;line-height:1;cursor:pointer;padding:.3rem;font-family:inherit;}
+
 /* flight */
 .fl-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.4rem;}
 .fl-end.right{text-align:right;}
@@ -278,6 +295,16 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
 
   <!-- 홈 -->
   <section class="pane on" id="paneHome">
+    <div class="card install-card" id="installCard" style="position:relative;display:none">
+      <button class="install-close" id="installClose" aria-label="닫기">✕</button>
+      <div class="card-t">📲 홈 화면에 앱처럼 놓기</div>
+      <div class="card-note">한 번만 놓으면 다음부터 아이콘만 눌러 바로 열려요.</div>
+      <button class="install-btn" id="installBtn">홈 화면에 추가하기</button>
+      <div class="install-ios" id="installIos" style="display:none">
+        사파리 아래쪽 <b>공유 버튼</b> <span class="install-share">⬆️</span> 을 누르고,
+        목록에서 <b>「홈 화면에 추가」</b> 를 고르세요.
+      </div>
+    </div>
     <div class="card">
       <div class="card-h">
         <div class="card-t">비행기</div>
@@ -395,7 +422,30 @@ header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
     </div>
 
     <div class="card">
-    <div class="sec-t">12월 8일 공항 가는 날</div>       <ul class="list">         <li><b>아버지 차</b>로 가서 인천공항 <b>장기주차장</b>에 세웁니다. (제1터미널 주차타워도 같은 요금)</li>         <li>요금은 <b>10분 무료, 시간당 1,000원, 하루 최대 9,000원</b>입니다. 8일 세우면 하루치 기준 약 7만 2천 원대예요.</li>         <li><b>하이브리드는 저공해차 2종</b>이면 주차비 <b>50% 자동 감면</b>됩니다. 따로 신청하지 않아도 번호판으로 처리되고, 감면되면 절반인 <b>3만 6천 원대</b>가 됩니다.</li>         <li>차량 등급은 등록 정보로 자동 확인되니, 출발 전에 <b>무공해차 통합누리집</b>에서 우리 차 등급만 한 번 확인해 두면 확실합니다.</li>         <li>주차 자리가 걱정되면 <b>인천공항 주차 예약</b>에서 미리 잡아 둘 수 있어요.</li>         <li>2터미널 <b>3층 N카운터 28번 테이블</b> 집결, <b>11:05까지</b>. 체크인 카운터는 <b>13:15에 닫힙니다.</b></li>       </ul>     </div>      <div class="card">       <div class="sec-t">12월 8일 몇 시에 나설까</div>       <ul class="list">         <li>천안 → 인천공항 제2터미널은 <b>차로 약 2시간</b>입니다(128km, 통행료 7,100원).</li>         <li>11:05까지 도착하려면 <b>8시 30분에는 출발</b>하세요. 평일 아침 정체를 감안한 여유입니다.</li>         <li>늦어도 <b>9시 출발</b>은 넘기지 마세요. 주차장에서 터미널까지 셔틀·도보 시간이 더 걸립니다.</li>         <li>출발 전에 <b>짐을 미리 싣고</b>, 주차장 들어가는 입구가 한쪽으로 몰리니 여유를 두세요.</li>       </ul>       <div class="card-note" style="margin-top:.6rem">평소 교통 상황 기준으로 계산한 값이에요. 그날 사고나 공사가 있으면 더 걸릴 수 있으니 30분은 여유를 두시는 게 좋아요.</div>     </div><div class="card"><div class="sec-t">꼭 알아둘 것</div>
+      <div class="sec-t">12월 8일 공항 가는 날</div>
+      <ul class="list">
+        <li><b>아버지 차</b>로 가서 인천공항 <b>장기주차장</b>에 세웁니다. (제1터미널 주차타워도 같은 요금)</li>
+        <li>요금은 <b>10분 무료, 시간당 1,000원, 하루 최대 9,000원</b>입니다. 8일 세우면 하루치 기준 약 7만 2천 원대예요.</li>
+        <li><b>하이브리드는 저공해차 2종</b>이면 주차비 <b>50% 자동 감면</b>됩니다. 따로 신청하지 않아도 번호판으로 처리되고, 감면되면 절반인 <b>3만 6천 원대</b>가 됩니다.</li>
+        <li>차량 등급은 등록 정보로 자동 확인되니, 출발 전에 <b>무공해차 통합누리집</b>에서 우리 차 등급만 한 번 확인해 두면 확실합니다.</li>
+        <li>주차 자리가 걱정되면 <b>인천공항 주차 예약</b>에서 미리 잡아 둘 수 있어요.</li>
+        <li>2터미널 <b>3층 N카운터 28번 테이블</b> 집결, <b>11:05까지</b>. 체크인 카운터는 <b>13:15에 닫힙니다.</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">12월 8일 몇 시에 나설까</div>
+      <ul class="list">
+        <li>천안 → 인천공항 제2터미널은 <b>차로 약 2시간</b>입니다(128km, 통행료 7,100원).</li>
+        <li>11:05까지 도착하려면 <b>8시 30분에는 출발</b>하세요. 평일 아침 정체를 감안한 여유입니다.</li>
+        <li>늦어도 <b>9시 출발</b>은 넘기지 마세요. 주차장에서 터미널까지 셔틀·도보 시간이 더 걸립니다.</li>
+        <li>출발 전에 <b>짐을 미리 싣고</b>, 주차장 들어가는 입구가 한쪽으로 몰리니 여유를 두세요.</li>
+      </ul>
+      <div class="card-note" style="margin-top:.6rem">평소 교통 상황 기준으로 계산한 값이에요. 그날 사고나 공사가 있으면 더 걸릴 수 있으니 30분은 여유를 두시는 게 좋아요.</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">꼭 알아둘 것</div>
       <ul class="list" id="noticeList"></ul>
     </div>
 
@@ -529,7 +579,15 @@ const DAYS = [
   "dow": "화",
   "city": "인천 → 로마",
   "items": [
-   { "t": "아버지 차로 인천공항 제2터미널로 이동 · 장기주차장에 주차" }, { "t": "인천공항 제2터미널 3층 N카운터 28번 테이블 집결 (출발 3시간 전)" }, { "t": "⚠️ 아시아나 체크인 카운터는 출발 <b>50분 전(13:15)</b>에 닫힙니다. 늦으면 탑승이 안 되니 13시 전에는 수속을 마치세요." },
+   {
+    "t": "아버지 차로 인천공항 제2터미널로 이동 · 장기주차장에 주차"
+   },
+   {
+    "t": "인천공항 제2터미널 3층 N카운터 28번 테이블 집결 (출발 3시간 전)"
+   },
+   {
+    "t": "⚠️ 아시아나 체크인 카운터는 출발 <b>50분 전(13:15)</b>에 닫힙니다. 늦으면 탑승이 안 되니 13시 전에는 수속을 마치세요."
+   },
    {
     "t": "수속 후 OZ561편 탑승 · 14:05 출발"
    },
@@ -1426,6 +1484,72 @@ document.addEventListener("DOMContentLoaded",()=>{
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function(){});
   }
+
+  /* ---- 홈 화면에 추가 ---- */
+  (function initInstall(){
+    const card = document.getElementById("installCard");
+    const btn = document.getElementById("installBtn");
+    const iosBox = document.getElementById("installIos");
+    const closeBtn = document.getElementById("installClose");
+    if (!card) return;
+
+    // 이미 앱처럼 열려 있으면(홈 화면에서 실행) 안내를 띄우지 않는다
+    const standalone = window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const dismissed = localStorage.getItem("installDismissed") === "1";
+    let deferred = null;
+
+    function show(){ if (!standalone && !dismissed) card.style.display = "block"; }
+    function hide(){ card.style.display = "none"; }
+
+    if (isIOS) {
+      // 아이폰: 설치 버튼 대신 사파리 공유 안내를 보여 준다
+      btn.style.display = "none";
+      iosBox.style.display = "block";
+      if (isAndroid === false) show();
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      btn.textContent = "홈 화면에 추가하기";
+      show();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      localStorage.setItem("installDismissed", "1");
+      hide();
+    });
+
+    btn.addEventListener("click", async () => {
+      if (!deferred) {
+        // 크롬이 설치 창을 안 띄워 주는 경우(이미 설치됨 등)
+        btn.textContent = "이미 추가되어 있어요";
+        setTimeout(hide, 1800);
+        return;
+      }
+      deferred.prompt();
+      try {
+        const choice = await deferred.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          localStorage.setItem("installDismissed", "1");
+          hide();
+        }
+      } catch (err) {}
+      deferred = null;
+    });
+
+    closeBtn.addEventListener("click", () => {
+      localStorage.setItem("installDismissed", "1");
+      hide();
+    });
+
+    // 크롬(안드로이드)은 beforeinstallprompt 가 늦게 올 수 있어 잠시 뒤에도 한 번 확인
+    setTimeout(() => { if (isIOS || isAndroid) show(); }, 1500);
+  })();
 
   // 새로고침: 저장된 옛 화면을 지우고 새로 받아 온다
   document.getElementById("reloadBtn").addEventListener("click", async () => {
