@@ -2,7 +2,7 @@
    · 페이지는 '네트워크 먼저, 실패하면 저장본' → 내용이 바뀌면 바로 반영된다
    · 아이콘·설정파일은 저장본 먼저 (거의 안 바뀜)
    · 날씨 API 는 건드리지 않는다 (버튼 누를 때만 나감) */
-const CACHE = "euro-trip-v3";
+const CACHE = "euro-trip-v5";
 const PRECACHE = [
   "./",
   "./index.html",
