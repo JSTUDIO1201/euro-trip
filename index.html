@@ -1,1 +1,1797 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유럽 여행 안내</title>
+<meta name="theme-color" content="#17325c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="유럽여행">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#eef2f8; --card:#ffffff; --ink:#12203a; --ink2:#5a6b8a; --line:#dfe6f1;
+  --navy:#17325c; --accent:#1f5fd0; --accent-soft:#e6efff;
+  --today:#fff2cf; --today-line:#e19b2b;
+  --ok:#17a05e;
+  --fs:19px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:var(--fs);}
+html[data-big="1"]{--fs:22px;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.6; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(5.2rem + env(safe-area-inset-bottom));
+}
+.wrap{max-width:40rem;margin:0 auto;padding:0 .8rem;}
+
+/* header */
+header{background:linear-gradient(165deg,#17325c,#2a4c86);color:#fff;
+  padding:calc(1rem + env(safe-area-inset-top)) 0 1.2rem;border-radius:0 0 1.4rem 1.4rem;}
+.h-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;}
+.h-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;}
+.h-sub{font-size:.85rem;color:#c4d5f0;margin-top:.15rem;}
+.fsbtn{
+  flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+  border-radius:.8rem;padding:.45rem .7rem;font-size:.8rem;font-weight:800;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;line-height:1.15;cursor:pointer;
+}
+.fsbtn b{font-size:1rem;}
+.hbtns{display:flex;gap:.35rem;flex:0 0 auto;}
+.gpsbar{
+  width:100%;margin-top:.6rem;display:flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:.7rem;padding:.45rem .65rem;cursor:pointer;font-family:inherit;
+  color:#dbe7fa;font-size:.78rem;font-weight:700;text-align:left;
+}
+.gpsbar:active{background:rgba(255,255,255,.2);}
+.gps-ico{font-size:.85rem;line-height:1;flex:0 0 auto;}
+.gps-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gps-arrow{opacity:.6;}
+.gpsbar.busy .gps-ico{animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:.35;}}
+#reloadBtn.spin b{display:inline-block;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.dday{display:flex;align-items:baseline;gap:.5rem;margin-top:.9rem;}
+.dday b{font-size:2.3rem;font-weight:900;line-height:1;letter-spacing:-.04em;}
+.dday span{font-size:.85rem;color:#c4d5f0;}
+
+.clock-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem;}
+.clock{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  border-radius:.9rem;padding:.65rem .8rem;}
+.clock .lbl{font-size:.75rem;color:#c9d9f2;font-weight:700;}
+.clock .tm{font-size:1.85rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:.05rem;}
+.clock .dt{font-size:.72rem;color:#b8c9e8;}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;
+  padding:1rem;margin-top:.8rem;box-shadow:0 1px 3px rgba(18,32,58,.05);}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.7rem;}
+.card-t{font-size:1.02rem;font-weight:800;letter-spacing:-.01em;}
+.card-note{font-size:.78rem;color:var(--ink2);line-height:1.5;}
+.btn-mini{border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-size:.78rem;font-weight:800;padding:.4rem .8rem;border-radius:99px;font-family:inherit;cursor:pointer;}
+
+/* 홈 화면에 추가 */
+.install-card{background:linear-gradient(135deg,#1f5fd0,#17325c);border:0;color:#fff;
+  box-shadow:0 6px 18px rgba(23,50,92,.28);}
+.install-card .card-t{color:#fff;font-size:1.06rem;}
+.install-card .card-note{color:#d5e3ff;}
+.install-btn{display:block;width:100%;margin-top:.75rem;border:0;border-radius:.85rem;
+  background:#fff;color:#17325c;font-size:1.02rem;font-weight:900;padding:.95rem;
+  font-family:inherit;cursor:pointer;letter-spacing:-.01em;}
+.install-btn:active{transform:scale(.985);}
+.install-ios{margin-top:.7rem;background:rgba(255,255,255,.14);border-radius:.85rem;
+  padding:.8rem .9rem;font-size:.86rem;line-height:1.7;color:#eaf1ff;}
+.install-ios b{color:#fff;}
+.install-share{display:inline-block;background:rgba(255,255,255,.22);border-radius:.4rem;
+  padding:0 .35rem;font-weight:800;}
+.install-close{position:absolute;top:.55rem;right:.7rem;background:none;border:0;color:#c9d9f7;
+  font-size:1.1rem;line-height:1;cursor:pointer;padding:.3rem;font-family:inherit;}
+
+/* flight */
+.fl-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.4rem;}
+.fl-end.right{text-align:right;}
+.fl-time{font-size:1.16rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.fl-code{font-size:.78rem;font-weight:800;color:var(--accent);}
+.fl-date{font-size:.7rem;color:var(--ink2);}
+.fl-mid{display:flex;flex-direction:column;align-items:center;min-width:3.1rem;}
+.fl-no{font-size:.64rem;font-weight:800;color:var(--ink2);white-space:nowrap;}
+.fl-line{width:100%;height:2px;background:repeating-linear-gradient(90deg,#c6d3e8 0 5px,transparent 5px 9px);}
+.fl-sep{height:1px;background:var(--line);margin:.55rem 0;}
+.fl-dir{font-size:.74rem;font-weight:800;color:#2a3550;margin-bottom:.28rem;}
+
+/* weather */
+.wx-grid{display:flex;flex-direction:column;gap:.15rem;}
+.wx{display:flex;align-items:center;gap:.32rem;padding:.5rem .1rem;
+  border-bottom:1px solid #eef2f8;font-size:.9rem;flex-wrap:wrap;}
+.wx:last-child{border-bottom:0;}
+.wx.now{background:#fff8e8;border-radius:.5rem;padding-left:.4rem;padding-right:.4rem;}
+.wx-city{flex:0 0 3.7rem;font-weight:900;color:#2a3550;font-size:.92rem;}
+.wx-ico{font-size:1.05rem;line-height:1;}
+.wx-temp{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.5rem;font-size:1rem;}
+.wx-mini{font-size:.86rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.wx-mini b{font-weight:800;color:#4a5c80;margin-right:.1rem;font-size:.8rem;}
+.wx-mini i{font-style:normal;color:#8a99b6;font-weight:700;}
+.wx-mini u{text-decoration:none;color:#2f6bd8;font-weight:800;font-size:.78rem;margin-left:.15rem;}
+.wx-mini2{color:#6b7c9c;}
+.wx-tip{font-size:.74rem;font-weight:800;padding:.12rem .4rem;border-radius:.4rem;
+  white-space:nowrap;letter-spacing:-.01em;}
+.wx-alert{background:#e8f1ff;border:1.5px solid #b9d4ff;color:#12447f;border-radius:.6rem;
+  padding:.55rem .7rem;font-size:.85rem;font-weight:800;line-height:1.45;margin-bottom:.45rem;}
+.wx-tip.rain,.wx-tip.rain2{background:#e6f0ff;color:#1c5ec4;border:1px solid #c8dcff;}
+.wx-tip.snow{background:#eaf4ff;color:#20609e;border:1px solid #cfe6ff;}
+.wx-tip.cold{background:#eaf1f8;color:#3b5a7a;border:1px solid #d5e2ee;}
+.wx-tip.hot{background:#fff0e6;color:#c2551c;border:1px solid #ffd9c0;}
+.wx-tip.gap{background:#fff6e0;color:#8a6512;border:1px solid #ffe6ae;}
+.wx-cond{font-size:.76rem;font-weight:700;color:var(--ink2);margin-left:.15rem;}
+.wx-days{margin-top:.45rem;border-top:1px dashed #e0e8f3;padding-top:.4rem;display:flex;flex-direction:column;gap:.28rem;}
+.wx-day{display:flex;align-items:center;gap:.3rem;font-size:.76rem;}
+.wx-dl{flex:0 0 2.1rem;font-weight:800;color:#4a5c80;}
+.wx-di{font-size:.95rem;line-height:1;}
+.wx-dt{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.wx-dt i{font-style:normal;font-weight:600;color:#8a99b6;}
+.wx-dp{margin-left:auto;font-size:.68rem;font-weight:700;color:#2f6bd8;background:#eaf1ff;
+  padding:.05rem .35rem;border-radius:.35rem;}
+
+/* tabs */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);}
+.tabbar-in{max-width:40rem;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.tab{border:0;background:none;padding:.55rem .2rem .7rem;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:.15rem;color:#8b9ab6;font-size:.74rem;font-weight:800;}
+.tab .ti{font-size:1.25rem;line-height:1;}
+.tab.on{color:var(--accent);}
+.pane{display:none;}
+.pane.on{display:block;}
+
+/* day */
+.day{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;
+  margin-top:.7rem;overflow:hidden;transition:background .25s,border-color .25s;}
+.day.today{background:var(--today);border:2px solid var(--today-line);box-shadow:0 4px 16px rgba(225,155,43,.25);}
+.day.past{opacity:.6;}
+.day-h{display:flex;align-items:center;gap:.7rem;padding:.85rem .9rem;cursor:pointer;}
+.day-no{flex:0 0 auto;width:3rem;height:3rem;border-radius:.8rem;background:var(--accent-soft);color:var(--accent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;}
+.day-no b{font-size:1.2rem;letter-spacing:-.03em;}
+.day-no i{font-size:.58rem;font-style:normal;font-weight:800;margin-top:.15rem;}
+.day.today .day-no{background:var(--today-line);color:#fff;}
+.day-mid{flex:1;min-width:0;}
+.day-date{font-size:.8rem;font-weight:800;color:var(--ink2);}
+.day-city{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;margin-top:.05rem;line-height:1.3;}
+.day-badge{flex:0 0 auto;font-size:.72rem;font-weight:900;padding:.25rem .55rem;border-radius:99px;background:var(--today-line);color:#fff;}
+.day-arrow{flex:0 0 auto;color:#b0bed7;font-size:.85rem;transition:transform .2s;}
+.day.open .day-arrow{transform:rotate(180deg);}
+.day-b{display:none;padding:0 .9rem .9rem;}
+.day.open .day-b{display:block;}
+.tl{list-style:none;margin:.2rem 0 0;padding:0;}
+.tl li{position:relative;padding:0 0 .6rem 1.15rem;font-size:.95rem;color:#26324c;line-height:1.55;}
+.tl li::before{content:"";position:absolute;left:.15rem;top:.55rem;width:.4rem;height:.4rem;border-radius:50%;background:#bdcbe3;}
+.tl li:last-child{padding-bottom:0;}
+.tl li{cursor:pointer;-webkit-user-select:none;user-select:none;transition:color .15s;}
+.tl li::before{transition:background .15s,transform .15s;}
+.tl li.done{color:#9aa8c2;text-decoration:line-through;text-decoration-thickness:1.5px;}
+.tl li.done::before{background:var(--ok);transform:scale(1.45);}
+.tl li.done::after{content:"✓";position:absolute;left:.19rem;top:.34rem;font-size:.55rem;
+  color:#fff;font-weight:900;line-height:1;pointer-events:none;}
+.tl li:active{color:var(--accent);}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;}
+.chip{font-size:.74rem;font-weight:700;padding:.28rem .6rem;border-radius:.55rem;background:#f1f5fb;color:#465a7d;border:1px solid #e2e9f4;}
+.chip.meal{background:#eefaf2;color:#1c7a4d;border-color:#d3f0e0;}
+.chip.hotel{background:#f3efff;color:#5744b0;border-color:#e4ddfb;}
+.hotelbox{margin-top:.7rem;background:#f6f4ff;border:1px solid #e3ddfa;border-radius:.85rem;padding:.7rem .8rem;}
+.hb-top{display:flex;align-items:center;gap:.35rem;}
+.hb-ico{font-size:1rem;line-height:1;}
+.hb-name{font-size:.92rem;font-weight:800;color:#3d2d84;letter-spacing:-.01em;}
+.hb-en{font-size:.72rem;font-weight:600;color:#7a6cb8;}
+.hb-addr{font-size:.78rem;color:#5d5480;margin-top:.25rem;line-height:1.45;word-break:break-word;}
+.hb-act{display:flex;gap:.4rem;margin-top:.5rem;}
+.hb-btn{flex:1;text-align:center;text-decoration:none;font-size:.82rem;font-weight:800;
+  background:#fff;border:1px solid #d9d0f5;color:#5744b0;border-radius:.6rem;padding:.5rem .3rem;}
+.hb-btn:active{background:#efeaff;}
+
+/* contacts */
+.crow{display:flex;align-items:center;gap:.7rem;padding:.8rem 0;border-bottom:1px solid #eef2f8;}
+.crow:last-child{border-bottom:0;padding-bottom:.2rem;}
+.crow .ico{flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:.75rem;background:#f1f5fb;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;}
+.crow .txt{flex:1;min-width:0;}
+.crow .nm{font-size:.95rem;font-weight:800;letter-spacing:-.01em;}
+.crow .ds{font-size:.75rem;color:var(--ink2);margin-top:.05rem;}
+.crow a.call{flex:0 0 auto;background:var(--accent);color:#fff;text-decoration:none;
+  font-size:.82rem;font-weight:800;padding:.55rem .9rem;border-radius:.7rem;white-space:nowrap;}
+.crow a.call.alt{background:#eef2f9;color:var(--accent);border:1px solid #d8e3f4;}
+
+.hrow{padding:.8rem 0;border-bottom:1px solid #eef2f8;}
+.hrow:last-of-type{border-bottom:0;}
+.hrow-city{font-size:.72rem;font-weight:800;color:#5744b0;background:#f3efff;display:inline-block;
+  padding:.15rem .5rem;border-radius:.4rem;border:1px solid #e4ddfb;}
+.hrow-name{font-size:.98rem;font-weight:800;margin-top:.35rem;letter-spacing:-.01em;}
+.hrow-en{font-size:.75rem;color:var(--ink2);}
+.hrow-addr{font-size:.82rem;color:#39445e;margin-top:.2rem;line-height:1.45;word-break:break-word;}
+.hrow-act{display:flex;gap:.4rem;margin-top:.5rem;}
+
+.sec-t{font-size:1rem;font-weight:800;letter-spacing:-.01em;margin:1.1rem 0 .3rem;}
+.sec-t:first-child{margin-top:0;}
+.list{list-style:none;margin:.4rem 0 0;padding:0;}
+.list li{position:relative;padding:.5rem 0 .5rem 1.3rem;font-size:.92rem;color:#26324c;border-bottom:1px solid #eef2f8;line-height:1.5;}
+.list li:last-child{border-bottom:0;}
+.list li::before{content:"·";position:absolute;left:.35rem;top:.45rem;font-weight:900;color:var(--accent);font-size:1.05rem;}
+.foot{text-align:center;font-size:.72rem;color:#9aa8c2;padding:1.4rem 0 .5rem;}
+.loading{color:var(--ink2);font-size:.85rem;padding:.3rem 0;}
+.err{color:#b34a2a;font-size:.85rem;}
+.fx-grid{display:flex;flex-direction:column;gap:.35rem;}
+.fx-line{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;
+  padding:.5rem .1rem;border-bottom:1px solid #eef2f8;}
+.fx-line:last-child{border-bottom:0;}
+.fx-name{font-size:.88rem;font-weight:800;color:#2a3550;}
+.fx-name small{font-weight:600;color:var(--ink2);font-size:.72rem;margin-left:.25rem;}
+.fx-val{font-size:1.02rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.fx-calc{display:flex;flex-direction:column;gap:.5rem;}
+.fx-row{display:flex;gap:.4rem;align-items:center;}
+.fx-in,.fx-out{flex:1;min-width:0;font-family:inherit;font-size:1.15rem;font-weight:800;
+  padding:.6rem .7rem;border:1px solid var(--line);border-radius:.7rem;background:#f8fafd;
+  color:var(--ink);font-variant-numeric:tabular-nums;}
+.fx-out{background:#eef4ff;border-color:#d6e3fa;color:var(--accent);text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fx-sel{flex:0 0 8.6rem;font-family:inherit;font-size:.85rem;font-weight:700;
+  padding:.6rem .4rem;border:1px solid var(--line);border-radius:.7rem;background:#fff;color:var(--ink);}
+.fx-swaprow{display:flex;justify-content:center;margin:-.15rem 0;}
+.fx-swap{border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;
+  font-size:.78rem;font-weight:800;padding:.35rem .8rem;border-radius:99px;cursor:pointer;}
+.fx-hint{font-size:.75rem;color:var(--ink2);text-align:center;line-height:1.5;}
+.wx-idle{font-size:.85rem;color:var(--ink2);line-height:1.55;background:#f7faff;
+  border:1px dashed #cfdcef;border-radius:.8rem;padding:.7rem .8rem;text-align:center;}
+.big-note{background:#fff8e8;border:1px solid #f2d9a8;border-radius:.8rem;padding:.7rem .8rem;
+  font-size:.88rem;color:#7a5410;line-height:1.55;margin-top:.8rem;}
+@media(max-width:22rem){ .clock .tm{font-size:1.55rem;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="h-top">
+      <div>
+        <div class="h-title">유럽 여행 안내</div>
+        <div class="h-sub">이탈리아 · 스위스 · 프랑스 7박 9일</div>
+      </div>
+      <div class="hbtns">
+        <button class="fsbtn" id="reloadBtn"><b>↻</b>새로고침</button>
+        <button class="fsbtn" id="fsBtn"><b>가</b>글씨</button>
+      </div>
+    </div>
+    <div class="dday">
+      <b id="dday">D-6</b>
+      <span id="ddaySub">12월 8일(화) 인천 출발</span>
+    </div>
+    <div class="clock-row">
+      <div class="clock">
+        <div class="lbl">한국 시간</div>
+        <div class="tm" id="clockKR">--:--</div>
+        <div class="dt" id="dateKR">-</div>
+      </div>
+      <div class="clock">
+        <div class="lbl">현지 시간</div>
+        <div class="tm" id="clockEU">--:--</div>
+        <div class="dt" id="dateEU">-</div>
+      </div>
+    </div>
+    <button class="gpsbar" id="gpsBar">
+      <span class="gps-ico">📍</span>
+      <span class="gps-txt" id="gpsTxt">내 위치 날씨 보기</span>
+      <span class="gps-ico gps-arrow">›</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 홈 -->
+  <section class="pane on" id="paneHome">
+    <div class="card install-card" id="installCard" style="position:relative;display:none">
+      <button class="install-close" id="installClose" aria-label="닫기">✕</button>
+      <div class="card-t">📲 홈 화면에 앱처럼 놓기</div>
+      <div class="card-note">한 번만 놓으면 다음부터 아이콘만 눌러 바로 열려요.</div>
+      <button class="install-btn" id="installBtn">홈 화면에 추가하기</button>
+      <div class="install-ios" id="installIos" style="display:none">
+        사파리 아래쪽 <b>공유 버튼</b> <span class="install-share">⬆️</span> 을 누르고,
+        목록에서 <b>「홈 화면에 추가」</b> 를 고르세요.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div class="card-t">비행기</div>
+        <div class="card-note">아시아나항공</div>
+      </div>
+      <div id="flightBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><div class="card-t">환율 계산기</div></div>
+      <div class="fx-calc">
+        <div class="fx-row">
+          <input class="fx-in" id="fxAmt" type="number" inputmode="decimal" value="100" min="0" step="any">
+          <select class="fx-sel" id="fxFrom">
+            <option value="EUR">유로 (EUR)</option>
+            <option value="CHF">스위스 프랑 (CHF)</option>
+            <option value="USD">달러 (USD)</option>
+            <option value="KRW">원 (KRW)</option>
+          </select>
+        </div>
+        <div class="fx-swaprow"><button class="fx-swap" id="fxSwap">⇅ 바꾸기</button></div>
+        <div class="fx-row">
+          <div class="fx-out" id="fxOut">—</div>
+          <select class="fx-sel" id="fxTo">
+            <option value="KRW">원 (KRW)</option>
+            <option value="EUR">유로 (EUR)</option>
+            <option value="CHF">스위스 프랑 (CHF)</option>
+            <option value="USD">달러 (USD)</option>
+          </select>
+        </div>
+        <div class="fx-hint" id="fxHint">환율을 먼저 불러오면 계산됩니다.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><div class="card-t">오늘 일정</div></div>
+      <div id="nowBox"></div>
+    </div>
+  </section>
+
+  <!-- 일정 -->
+  <section class="pane" id="panePlan">
+    <div class="big-note" id="planNote">불러오는 중…</div>
+    <div id="dayList"></div>
+    <div class="foot">노랑풍선 EWP2347-261208OZ01</div>
+  </section>
+
+  <!-- 연락처 -->
+  <section class="pane" id="paneInfo">
+    <div class="card">
+      <div class="sec-t">긴급할 때</div>
+      <div class="crow">
+        <div class="ico">🚨</div>
+        <div class="txt"><div class="nm">유럽 공통 긴급번호</div><div class="ds">경찰 · 구급 · 소방</div></div>
+        <a class="call" href="tel:112">112</a>
+      </div>
+      <div class="crow">
+        <div class="ico">☎️</div>
+        <div class="txt"><div class="nm">영사콜센터 (24시간)</div><div class="ds">한국, 통역 연결</div></div>
+        <a class="call" href="tel:+82232100404">전화</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">한국 대사관</div>
+      <div id="embBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">머무는 호텔</div>
+      <div id="hotelList"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">여행사 · 가이드</div>
+      <div id="agencyBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">가족 연락처</div>
+      <div class="crow">
+        <div class="ico">👩</div>
+        <div class="txt"><div class="nm">김은진</div><div class="ds">한국 · 버튼을 누르면 바로 걸립니다</div></div>
+        <a class="call" href="tel:01029512937">전화</a>
+      </div>
+      <div class="crow">
+        <div class="ico">👧</div>
+        <div class="txt"><div class="nm">김은비</div><div class="ds">한국 · 버튼을 누르면 바로 걸립니다</div></div>
+        <a class="call" href="tel:01094712937">전화</a>
+      </div>
+      <div class="card-note" style="margin-top:.6rem">전화 버튼을 누르면 바로 걸립니다. 한국과는 8시간 차이가 나니 현지 아침·저녁에 통화하면 좋아요.</div>
+    </div>
+
+    <div class="foot">노랑풍선 EWP2347-261208OZ01</div>
+  </section>
+
+  <!-- 정보 -->
+  <section class="pane" id="paneGuide">
+    <div class="card">
+      <div class="card-h">
+        <div class="card-t">날씨</div>
+        <button class="btn-mini" id="btnWx">날씨 보기</button>
+      </div>
+      <div id="wxBox"><div class="wx-idle">데이터를 아끼려고 <b>누를 때만</b> 불러옵니다.<br>와이파이가 있을 때 한 번 눌러 두세요.</div></div>
+      <div class="card-note" style="margin-top:.6rem" id="wxNote"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div class="card-t">환율</div>
+        <button class="btn-mini" id="btnFx">환율 보기</button>
+      </div>
+      <div id="fxBox"><div class="wx-idle">데이터를 아끼려고 <b>누를 때만</b> 불러옵니다.</div></div>
+      <div class="card-note" style="margin-top:.6rem" id="fxNote"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">12월 8일 공항 가는 날</div>
+      <ul class="list">
+        <li><b>아버지 차</b>로 가서 인천공항 <b>장기주차장</b>에 세웁니다. (제1터미널 주차타워도 같은 요금)</li>
+        <li>요금은 <b>10분 무료, 시간당 1,000원, 하루 최대 9,000원</b>입니다. 8일 세우면 하루치 기준 약 7만 2천 원대예요.</li>
+        <li><b>하이브리드는 저공해차 2종</b>이면 주차비 <b>50% 자동 감면</b>됩니다. 따로 신청하지 않아도 번호판으로 처리되고, 감면되면 절반인 <b>3만 6천 원대</b>가 됩니다.</li>
+        <li>차량 등급은 등록 정보로 자동 확인되니, 출발 전에 <b>무공해차 통합누리집</b>에서 우리 차 등급만 한 번 확인해 두면 확실합니다.</li>
+        <li>주차 자리가 걱정되면 <b>인천공항 주차 예약</b>에서 미리 잡아 둘 수 있어요.</li>
+        <li>2터미널 <b>3층 N카운터 28번 테이블</b> 집결, <b>11:05까지</b>. 체크인 카운터는 <b>13:15에 닫힙니다.</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">12월 8일 몇 시에 나설까</div>
+      <ul class="list">
+        <li>천안 → 인천공항 제2터미널은 <b>차로 약 2시간</b>입니다(128km, 통행료 7,100원).</li>
+        <li>11:05까지 도착하려면 <b>8시 30분에는 출발</b>하세요. 평일 아침 정체를 감안한 여유입니다.</li>
+        <li>늦어도 <b>9시 출발</b>은 넘기지 마세요. 주차장에서 터미널까지 셔틀·도보 시간이 더 걸립니다.</li>
+        <li>출발 전에 <b>짐을 미리 싣고</b>, 주차장 들어가는 입구가 한쪽으로 몰리니 여유를 두세요.</li>
+      </ul>
+      <div class="card-note" style="margin-top:.6rem">평소 교통 상황 기준으로 계산한 값이에요. 그날 사고나 공사가 있으면 더 걸릴 수 있으니 30분은 여유를 두시는 게 좋아요.</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">꼭 알아둘 것</div>
+      <ul class="list" id="noticeList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">시차</div>
+      <ul class="list">
+        <li>한국이 <b>8시간 빠릅니다.</b></li>
+        <li>현지 오전 9시 = 한국 오후 5시</li>
+        <li>전화는 현지 아침이나 저녁에 하면 좋아요.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sec-t">챙길 것</div>
+      <ul class="list">
+        <li>여권 (출국일 기준 3개월 이상, 6개월 권장)</li>
+        <li>유럽용 돼지코 어댑터 · 멀티탭</li>
+        <li>상비약 (소화제·두통약·감기약)</li>
+        <li>따뜻한 겉옷 · 목도리 · 장갑</li>
+        <li>편한 신발</li>
+        <li>현금 유로</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sec-t">폰 홈 화면에 앱처럼 놓기</div>
+      <ul class="list">
+        <li><b>안드로이드</b> — 크롬이나 삼성인터넷으로 이 페이지를 연 뒤, 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>(또는 앱 설치)</li>
+        <li><b>아이폰</b> — 사파리로 연 뒤 아래 <b>공유 버튼</b> → <b>홈 화면에 추가</b></li>
+        <li>한 번 놓으면 다음부터는 아이콘만 눌러 바로 열립니다.</li>
+      </ul>
+    </div>
+    <div class="foot">노랑풍선 EWP2347-261208OZ01</div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <div class="tabbar-in">
+    <button class="tab on" data-pane="paneHome"><span class="ti">🏠</span>홈</button>
+    <button class="tab" data-pane="panePlan"><span class="ti">📅</span>일정</button>
+    <button class="tab" data-pane="paneInfo"><span class="ti">📞</span>연락처</button>
+    <button class="tab" data-pane="paneGuide"><span class="ti">ℹ️</span>정보</button>
+  </div>
+</nav>
+
+<script>
+/* =========================================================
+   기본 정보
+   ========================================================= */
+const TRIP = {
+  start: "2026-12-08",
+  end:   "2026-12-16",
+  startLabel: "12월 8일(화) 인천 출발",
+  flights: [
+    { dir:"가는 편", no:"OZ561",
+      dep:{time:"14:05", code:"인천", date:"12.08(화)"},
+      arr:{time:"19:35", code:"로마", date:"12.08(화)"}, dur:"13시간 30분" },
+    { dir:"오는 편", no:"OZ502",
+      dep:{time:"18:25", code:"파리", date:"12.15(화)"},
+      arr:{time:"14:40", code:"인천", date:"12.16(수)"}, dur:"12시간 15분" }
+  ]
+};
+
+const CITIES = [
+  { name:"로마",   lat:41.9028, lon:12.4964 },
+  { name:"피렌체", lat:43.7696, lon:11.2558 },
+  { name:"베네치아", lat:45.4408, lon:12.3155 },
+  { name:"밀라노", lat:45.4642, lon:9.1900 },
+  { name:"인터라켄", lat:46.6863, lon:7.8632 },
+  { name:"파리",   lat:48.8566, lon:2.3522 }
+];
+
+/* 대사관 (외교부 공식 안내 기준) */
+const EMBASSIES = [
+  { country:"이탈리아", city:"로마", tel:"+39064204021", telShow:"+39 06 420 4021",
+    emg:"+393351850499", emgShow:"+39 335 185 0499" },
+  { country:"스위스", city:"베른", tel:"+41313562444", telShow:"+41 31 356 2444",
+    emg:"+41798974086", emgShow:"+41 79 897 4086" },
+  { country:"프랑스", city:"파리", tel:"+33147530101", telShow:"+33 1 47 53 01 01",
+    emg:"+33680285396", emgShow:"+33 6 80 28 53 96" }
+];
+
+/* 숙소 */
+const HOTELS = {
+ "ergife": {
+  "name": "에르지페 팰리스 호텔",
+  "en": "Ergife Palace Hotel",
+  "addr": "Largo Lorenzo Mossa, 8 (Via Aurelia 619), 00165 Roma",
+  "tel": "+390666441",
+  "telShow": "+39 06 66441",
+  "city": "로마"
+ },
+ "laguna": {
+  "name": "라구나 레지던스",
+  "en": "Hotel Laguna Residence",
+  "addr": "Via Della Rinascita, 75, 30175 Marghera VE",
+  "tel": "+390414768763",
+  "telShow": "+39 041 476 8763",
+  "city": "베네치아(메스트레)"
+ },
+ "energy": {
+  "name": "에너지 파크 호텔",
+  "en": "Energy Park Hotel",
+  "addr": "Via Trento, 32, 20871 Vimercate MB",
+  "tel": "+390392747000",
+  "telShow": "+39 039 274 7000",
+  "city": "밀라노 근교"
+ },
+ "alpen": {
+  "name": "호텔 알펜블릭",
+  "en": "Hotel Alpenblick",
+  "addr": "Oberdorfstrasse 3, 3812 Wilderswil",
+  "tel": "+41338283550",
+  "telShow": "+41 33 828 35 50",
+  "city": "인터라켄(빌더스빌)"
+ },
+ "ibis": {
+  "name": "이비스 스타일 앙토니",
+  "en": "ibis Styles Antony Paris Sud",
+  "addr": "1 Rue Alexis de Tocqueville, 92160 Antony",
+  "tel": "+33155599846",
+  "telShow": "+33 1 55 59 98 46",
+  "city": "파리(앙토니)"
+ }
+};
+
+/* 일정 */
+const DAYS = [
+ {
+  "date": "2026-12-08",
+  "dow": "화",
+  "city": "인천 → 로마",
+  "items": [
+   {
+    "t": "아버지 차로 인천공항 제2터미널로 이동 · 장기주차장에 주차"
+   },
+   {
+    "t": "인천공항 제2터미널 3층 N카운터 28번 테이블 집결 (출발 3시간 전)"
+   },
+   {
+    "t": "⚠️ 아시아나 체크인 카운터는 출발 <b>50분 전(13:15)</b>에 닫힙니다. 늦으면 탑승이 안 되니 13시 전에는 수속을 마치세요."
+   },
+   {
+    "t": "수속 후 OZ561편 탑승 · 14:05 출발"
+   },
+   {
+    "t": "로마 도착 19:35 (약 13시간 30분)"
+   },
+   {
+    "t": "호텔 이동 · 휴식"
+   }
+  ],
+  "meals": {
+   "b": "",
+   "l": "기내식",
+   "d": "기내식"
+  },
+  "hotel": "ergife"
+ },
+ {
+  "date": "2026-12-09",
+  "dow": "수",
+  "city": "로마 → 폼페이 → 소렌토 → 나폴리 → 로마",
+  "items": [
+   {
+    "t": "호텔 조식 후 폼페이로 이동 (약 3시간)"
+   },
+   {
+    "t": "폼페이 유적 내부 관광"
+   },
+   {
+    "t": "소렌토 이동 · 지중해 절벽도로에서 조망"
+   },
+   {
+    "t": "나폴리 산타루치아 항구 조망"
+   },
+   {
+    "t": "로마로 이동 (약 3시간) · 호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "호텔식",
+   "l": "현지식",
+   "d": "한식"
+  },
+  "hotel": "ergife"
+ },
+ {
+  "date": "2026-12-10",
+  "dow": "목",
+  "city": "로마",
+  "items": [
+   {
+    "t": "호텔 조식 후 바티칸으로 이동"
+   },
+   {
+    "t": "바티칸 박물관 · 성 베드로 성당 · 시스티나 예배당 내부 관람"
+   },
+   {
+    "t": "콜로세움 전경 · 트레비 분수"
+   },
+   {
+    "t": "베네치아 광장 · 스페인 계단"
+   },
+   {
+    "t": "호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "호텔식",
+   "l": "현지식",
+   "d": "한식"
+  },
+  "hotel": "ergife"
+ },
+ {
+  "date": "2026-12-11",
+  "dow": "금",
+  "city": "로마 → 피렌체 → 베니스",
+  "items": [
+   {
+    "t": "호텔 조식 후 피렌체로 이동 (약 3시간 30분)"
+   },
+   {
+    "t": "두오모 성당 · 단테 생가 · 시뇨리아 광장"
+   },
+   {
+    "t": "산타크로체 대성당 외관 · 베키오 다리"
+   },
+   {
+    "t": "베니스로 이동 (약 3시간 30분) · 호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "호텔식",
+   "l": "현지식",
+   "d": "호텔식"
+  },
+  "hotel": "laguna"
+ },
+ {
+  "date": "2026-12-12",
+  "dow": "토",
+  "city": "베니스 → 밀라노",
+  "items": [
+   {
+    "t": "호텔 조식 후 베니스 섬으로 이동"
+   },
+   {
+    "t": "산마르코 광장 · 산 마르코 대성당"
+   },
+   {
+    "t": "탄식의 다리 · 두칼레 궁전 전경"
+   },
+   {
+    "t": "밀라노로 이동 (약 3시간 30분) · 호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "호텔식",
+   "l": "현지식",
+   "d": "현지식"
+  },
+  "hotel": "energy"
+ },
+ {
+  "date": "2026-12-13",
+  "dow": "일",
+  "city": "밀라노 → 인터라켄 · 융프라우",
+  "items": [
+   {
+    "t": "호텔 조식(도시락) 후 인터라켄으로 이동 (약 3시간 30분)"
+   },
+   {
+    "t": "산악열차 · 곤돌라 타고 융프라우 등정"
+   },
+   {
+    "t": "정상 얼음궁전 · 스핑크스 전망대 관광 후 하산"
+   },
+   {
+    "t": "호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "도시락",
+   "l": "현지식",
+   "d": "한식"
+  },
+  "hotel": "alpen"
+ },
+ {
+  "date": "2026-12-14",
+  "dow": "월",
+  "city": "인터라켄 → 벨포트 → 파리",
+  "items": [
+   {
+    "t": "호텔 조식(도시락) 후 벨포트로 이동 (약 3시간)"
+   },
+   {
+    "t": "열차로 파리 이동 (약 3시간)"
+   },
+   {
+    "t": "루브르 박물관 내부 관람"
+   },
+   {
+    "t": "호텔 휴식"
+   }
+  ],
+  "meals": {
+   "b": "도시락",
+   "l": "현지식",
+   "d": "한식"
+  },
+  "hotel": "ibis"
+ },
+ {
+  "date": "2026-12-15",
+  "dow": "화",
+  "city": "파리 → 인천",
+  "items": [
+   {
+    "t": "호텔 조식 후 베르사유 궁전 내부 관람"
+   },
+   {
+    "t": "샹제리제 거리 · 콩코드 광장 · 개선문 · 트로카데로 광장"
+   },
+   {
+    "t": "파리 공항으로 이동"
+   },
+   {
+    "t": "OZ502편 탑승 · 18:25 출발 (기내박)"
+   }
+  ],
+  "meals": {
+   "b": "호텔식",
+   "l": "현지식",
+   "d": "기내식"
+  },
+  "hotel": "기내박"
+ },
+ {
+  "date": "2026-12-16",
+  "dow": "수",
+  "city": "인천 도착",
+  "items": [
+   {
+    "t": "인천공항 14:40 도착 (약 12시간 15분)"
+   }
+  ],
+  "meals": {
+   "b": "",
+   "l": "",
+   "d": ""
+  },
+  "hotel": ""
+ }
+];
+const AGENCY = [
+  { ico:"🧭", name:"노랑풍선 담당팀 (서유럽·지중해)", desc:"02-2022-7285 · 평일 09:00~18:00", tel:"0220227285" },
+  { ico:"☎️", name:"노랑풍선 패키지 상담", desc:"1544-2288 · 평일 09:00~18:00", tel:"15442288" },
+  { ico:"📷", name:"노랑풍선 인스타그램", desc:"공식 계정", url:"https://www.instagram.com/yellowballoon_official/" },
+  { ico:"▶️", name:"노랑풍선 유튜브", desc:"공식 채널", url:"https://www.youtube.com/user/ybtour2013" },
+  { ico:"📝", name:"노랑풍선 블로그", desc:"공식 네이버 블로그", url:"https://blog.naver.com/yb_tour" }
+];
+
+/* =========================================================
+   꼭 알아둘 것
+   ========================================================= */
+const NOTICES = [
+  "<b>유럽 입국 때 지문과 얼굴 사진을 찍습니다.</b> (EES · 2025년 10월부터 시행 중) 로마 공항에서 처음 하게 되고, 여권만 내면 직원이 순서대로 안내합니다. 줄이 길 수 있으니 짐 찾고 호텔 이동은 여유 있게 생각하세요.",
+  "유럽 여행 사전허가(ETIAS)는 <b>아직 시행 전</b>입니다. 지금 신청하거나 돈을 낼 필요가 없습니다. 신청하라고 돈을 요구하는 문자나 사이트는 사기입니다.",
+  "<b>크리스마스 마켓·대성당·기차역</b>처럼 사람 많은 곳에서는 소매치기를 조심하세요. 가방은 몸 앞쪽으로, 지갑은 바지 뒷주머니에 넣지 마세요.",
+  "유럽은 <b>112</b> 하나로 경찰·구급·소방이 모두 됩니다. 말이 안 통하면 한국 영사콜센터(24시간)로 전화하면 통역을 연결해 줍니다.",
+  "인천공항은 <b>제2터미널 3층</b>입니다. 아시아나 카운터는 G·H·J 구역이고 새벽 5시부터 열며, 국제선은 <b>출발 2시간 전</b> 도착을 권합니다. 다만 <b>체크인 카운터는 출발 50분 전(12월 8일은 13:15)</b>에 닫히니 그 전에 수속을 마쳐야 합니다.",
+  "여권 만료일을 출발 전에 꼭 확인하세요. 유럽은 <b>출국일 기준 3개월 이상</b> 남아야 하고, 여행사는 보통 6개월을 권합니다.",
+  "12월 13일 <b>융프라우 정상(해발 3,454m)</b>은 영하 10~20도입니다. 패딩·장갑·모자·선글라스와 미끄럽지 않은 신발을 꼭 챙기세요. 정상에서 숨이 차거나 머리가 아프면 서두르지 말고 천천히 움직이세요.",
+  "<b>가이드·기사 경비 1인 90유로</b>는 현지에서 따로 냅니다. 선택관광 6종을 모두 하면 <b>450유로</b>이고, 둘 다 <b>카드가 안 되고 유로 현금</b>만 됩니다.",
+  "환전은 <b>유로 70%, 스위스 프랑 30%</b> 정도가 좋습니다. 큰돈은 나눠서 보관하세요.",
+  "짐은 위탁 <b>23kg 1개</b>, 기내 <b>10kg 1개</b>까지입니다. 보조배터리는 기내에만 들고 탈 수 있어요.",
+  "바티칸에서 쓰는 수신기에 <b>AA 건전지 4개</b>와 이어폰이 필요합니다."
+];
+
+/* =========================================================
+   날짜
+   ========================================================= */
+function kstNow(){
+  const n = new Date();
+  return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+}
+function ymd(d){
+  const p = x => String(x).padStart(2,"0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+/* 오늘 날짜는 '지금 이 폰의 날짜'를 쓴다. 한국에 있을 땐 한국 날짜,
+   유럽에 가면 폰이 현지 시각으로 바뀌므로 그 나라 날짜가 그대로 '오늘'이 된다. */
+const TODAY = ymd(new Date());
+const WD = ["일","월","화","수","목","금","토"];
+const pad = n => String(n).padStart(2,"0");
+
+/* =========================================================
+   헤더
+   ========================================================= */
+function renderHeader(){
+  const t0 = new Date(TRIP.start + "T00:00:00+09:00");
+  const t1 = new Date(TRIP.end + "T23:59:59+09:00");
+  const now = new Date();
+  const dEl = document.getElementById("dday");
+  const sEl = document.getElementById("ddaySub");
+
+  if (now < t0){
+    dEl.textContent = "D-" + Math.ceil((t0 - now) / 86400000);
+    sEl.textContent = TRIP.startLabel;
+  } else if (now > t1){
+    dEl.textContent = "여행 끝";
+    sEl.textContent = "12.08 – 12.16";
+  } else {
+    const i = DAYS.findIndex(d => d.date === TODAY);
+    dEl.textContent = i >= 0 ? (i+1) + "일차" : "여행 중";
+    sEl.textContent = "오늘은 " + TODAY.replace(/-/g,".") + " (" + WD[new Date(TODAY).getDay()] + ")";
+  }
+}
+
+/* 시계 */
+function tick(){
+  const now = new Date();
+  const kr = new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+  document.getElementById("clockKR").textContent = pad(kr.getHours())+":"+pad(kr.getMinutes());
+  document.getElementById("dateKR").textContent = (kr.getMonth()+1)+"월 "+kr.getDate()+"일 ("+WD[kr.getDay()]+")";
+
+  const eu = new Date(now.toLocaleString("en-US",{timeZone:"Europe/Rome"}));
+  document.getElementById("clockEU").textContent = pad(eu.getHours())+":"+pad(eu.getMinutes());
+  document.getElementById("dateEU").textContent = (eu.getMonth()+1)+"월 "+eu.getDate()+"일 ("+WD[eu.getDay()]+")";
+}
+
+/* =========================================================
+   비행기
+   ========================================================= */
+function renderFlights(){
+  document.getElementById("flightBox").innerHTML = TRIP.flights.map((f,i)=>`
+    ${i?'<div class="fl-sep"></div>':''}
+    <div>
+      <div class="fl-dir">${f.dir} · ${f.no}</div>
+      <div class="fl-row">
+        <div class="fl-end">
+          <div class="fl-time">${f.dep.time}</div>
+          <div class="fl-code">${f.dep.code}</div>
+          <div class="fl-date">${f.dep.date}</div>
+        </div>
+        <div class="fl-mid">
+          <div class="fl-no">${f.dur}</div>
+          <div class="fl-line"></div>
+        </div>
+        <div class="fl-end right">
+          <div class="fl-time">${f.arr.time}</div>
+          <div class="fl-code">${f.arr.code}</div>
+          <div class="fl-date">${f.arr.date}</div>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+/* =========================================================
+   날씨
+   ========================================================= */
+const WX = {
+  0:["☀️","맑음"],1:["🌤","대체로 맑음"],2:["⛅️","구름 조금"],3:["☁️","흐림"],
+  45:["🌫","안개"],48:["🌫","안개"],
+  51:["🌦","약한 이슬비"],53:["🌦","이슬비"],55:["🌧","이슬비"],
+  61:["🌧","약한 비"],63:["🌧","비"],65:["🌧","강한 비"],
+  71:["🌨","약한 눈"],73:["🌨","눈"],75:["❄️","강한 눈"],77:["🌨","싸락눈"],
+  80:["🌦","소나기"],81:["🌧","소나기"],82:["⛈","강한 소나기"],
+  85:["🌨","소나기 눈"],86:["❄️","강한 눈"],
+  95:["⛈","천둥번개"],96:["⛈","천둥번개"],99:["⛈","천둥번개"]
+};
+/* 날씨에 따라 챙길 것 안내 */
+function wxAdvice(o){
+  const tips = [];
+  const rain1 = (o.pc !== null && o.pc >= 50) || (o.wc >= 51 && o.wc <= 67) || (o.wc >= 80 && o.wc <= 82);
+  const rain2 = (o.pc2 !== null && o.pc2 >= 50) || (o.wc2 >= 51 && o.wc2 <= 67) || (o.wc2 >= 80 && o.wc2 <= 82);
+  const snow  = (o.wc >= 71 && o.wc <= 77) || (o.wc2 >= 71 && o.wc2 <= 77);
+
+  if (snow)               tips.push({k:"snow", t:"눈 · 미끄럼 조심"});
+  else if (rain1 && rain2) tips.push({k:"rain", t:"오늘·내일 비 · 우산 챙기기"});
+  else if (rain1)          tips.push({k:"rain", t:"오늘 비 · 우산 챙기기"});
+  else if (rain2)          tips.push({k:"rain2", t:"내일 비 · 우산 챙기기"});
+
+  const hiMax = Math.max(o.hi === null ? -99 : o.hi, o.hi2 === null ? -99 : o.hi2);
+  const loMin = Math.min(o.lo === null ? 99 : o.lo, o.lo2 === null ? 99 : o.lo2);
+
+  const isCold = loMin <= 7;
+  if (loMin <= -1)      tips.push({k:"cold", t:"영하 · 두꺼운 겉옷"});
+  else if (loMin <= 7)  tips.push({k:"cold", t:"쌀쌀 · 겉옷 챙기기"});
+  else if (hiMax >= 28) tips.push({k:"hot", t:"더움 · 얇게 입기"});
+
+  // 추울 때는 겉옷 안내가 이미 있으니 일교차 안내를 겹쳐 띄우지 않는다
+  if (!isCold && hiMax >= 18 && loMin <= 12) tips.push({k:"gap", t:"일교차 큼 · 겉옷"});
+
+  const seen = {}, out = [];
+  tips.forEach(x=>{ if(!seen[x.t]){ seen[x.t]=1; out.push(x); } });
+  return out.slice(0,2);
+}
+
+const wxInfo = c => WX[c] || ["🌡","-"];
+
+function todayCity(){
+  const d = DAYS.find(x => x.date === TODAY);
+  return d ? d.city : "";
+}
+
+function showCachedWeather(){
+  try{
+    const raw = localStorage.getItem("wxCache");
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(!o || !o.html) return;
+    const box = document.getElementById("wxBox");
+    box.innerHTML = o.html;
+    const d = new Date(o.at);
+    document.getElementById("wxNote").textContent =
+      "저장해 둔 날씨 (" + (d.getMonth()+1) + "/" + d.getDate() + " " +
+      pad(d.getHours()) + ":" + pad(d.getMinutes()) + " 기준) · 새로 보려면 위 버튼을 누르세요";
+  }catch(e){}
+}
+
+async function loadWeather(){
+  const box = document.getElementById("wxBox");
+  const note = document.getElementById("wxNote");
+  box.innerHTML = '<div class="loading">불러오는 중…</div>';
+  note.textContent = "";
+
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" +
+    CITIES.map(c=>c.lat).join(",") + "&longitude=" + CITIES.map(c=>c.lon).join(",") +
+    "&current=temperature_2m,apparent_temperature,weather_code" +
+    "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max" +
+    "&timezone=Europe%2FRome&forecast_days=16";
+
+  try{
+    const r = await fetch(url,{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    let data = await r.json();
+    if(!Array.isArray(data)) data = [data];
+
+    const tripDay = DAYS.findIndex(d => d.date === TODAY);
+    const base = tripDay >= 0 ? DAYS[tripDay].date : TRIP.start;
+    const nowCity = todayCity();
+
+    const rainNotes = [];
+    box.innerHTML = '<div class="wx-grid">' + CITIES.map((c,i)=>{
+      const d = data[i];
+      if(!d || !d.current) return "";
+      const cur = d.current;
+      const days = d.daily ? d.daily.time : [];
+      let di = days.indexOf(base);
+      if(di < 0) di = 0;
+
+      const g = (arr, k) => (d.daily && arr && arr[di+k] !== undefined) ? arr[di+k] : null;
+      const hi  = g(d.daily && d.daily.temperature_2m_max, 0);
+      const lo  = g(d.daily && d.daily.temperature_2m_min, 0);
+      const pc  = g(d.daily && d.daily.precipitation_probability_max, 0);
+      const wc  = g(d.daily && d.daily.weather_code, 0);
+      const hi2 = g(d.daily && d.daily.temperature_2m_max, 1);
+      const lo2 = g(d.daily && d.daily.temperature_2m_min, 1);
+      const pc2 = g(d.daily && d.daily.precipitation_probability_max, 1);
+      const wc2 = g(d.daily && d.daily.weather_code, 1);
+
+      const [ico,txt] = wxInfo(cur.weather_code);
+      const [icoD]  = wxInfo(wc);
+      const [icoT, txtT] = wxInfo(wc2);
+      const isNow = nowCity && c.name === nowCity;
+      const n2 = (d.daily && d.daily.time && d.daily.time[di+1]) ? d.daily.time[di+1] : "";
+      const n2label = "내일";
+      const tips = wxAdvice({pc:pc, pc2:pc2, wc:wc, wc2:wc2, hi:hi, hi2:hi2, lo:lo, lo2:lo2, temp:cur.temperature_2m});
+      const rt = tips.find(a=>a.k==="rain"||a.k==="rain2"||a.k==="snow");
+      if (rt) rainNotes.push({city:c.name, when: rt.k==="rain" ? "오늘" : (rt.k==="rain2" ? "내일" : "오늘"), snow: rt.k==="snow"});
+
+      return `
+        <div class="wx${isNow?" now":""}">
+          <span class="wx-city">${c.name}</span>
+          <span class="wx-ico">${ico}</span>
+          <span class="wx-temp">${Math.round(cur.temperature_2m)}°</span>
+          <span class="wx-mini"><b>오늘</b> ${hi===null?"-":Math.round(hi)}°<i>/${lo===null?"-":Math.round(lo)}°</i>${pc!==null?'<u>'+pc+'%</u>':""}</span>
+          <span class="wx-mini wx-mini2"><b>내일</b> ${hi2===null?"-":Math.round(hi2)}°<i>/${lo2===null?"-":Math.round(lo2)}°</i>${pc2!==null?'<u>'+pc2+'%</u>':""}</span>
+          ${tips.map(a=>`<span class="wx-tip ${a.k}">${a.t}</span>`).join("")}
+        </div>`;
+    }).join("") + "</div>";
+
+    // 비·눈이 오는 곳을 맨 위에 한 줄로 강조
+    if (rainNotes.length){
+      const ra = rainNotes.filter(n=>!n.snow), sn = rainNotes.filter(n=>n.snow);
+      const bits = [];
+      // 같은 날짜끼리 묶어 한 번만 표기 (예: "내일 비 · 로마, 피렌체, …")
+      ["오늘","내일"].forEach(w=>{
+        const cs = ra.filter(n=>n.when===w).map(n=>n.city);
+        if (cs.length) bits.push((w==="오늘" ? "☂️ 오늘 비" : "☂️ 내일 비") + " · " + cs.join(", "));
+      });
+      if (bits.length) bits.unshift("우산 챙기세요");
+      if (sn.length) bits.push("❄️ 눈 · " + sn.map(n=>n.city).join(", "));
+      box.innerHTML = '<div class="wx-alert">' + bits.join("<br>") + '</div>' + box.innerHTML;
+    }
+
+    // 받아 둔 값을 저장해 두면 다음부터는 데이터 없이도 보인다
+    try{ localStorage.setItem("wxCache", JSON.stringify({at:Date.now(), html: box.innerHTML})); }catch(e){}
+
+    const t = new Date();
+    note.textContent = "현재 기온 · 최고/최저 · 강수확률  (" + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ")";
+  } catch(e){
+    box.innerHTML = '<div class="err">날씨를 불러오지 못했어요. 다시 눌러 주세요.</div>';
+  }
+}
+
+/* =========================================================
+   GPS 현재 위치 날씨 (헤더, 누를 때만)
+   ========================================================= */
+const GPS_KEY = "gpsWx";
+let gpsBusy = false;
+
+function gpsShowSaved(){
+  try{
+    const raw = localStorage.getItem(GPS_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && o.text) document.getElementById("gpsTxt").textContent = o.text;
+  }catch(e){}
+}
+
+async function gpsWeather(){
+  if (gpsBusy) return;
+  const bar = document.getElementById("gpsBar");
+  const txt = document.getElementById("gpsTxt");
+
+  if (!navigator.geolocation){
+    txt.textContent = "이 브라우저에서는 위치를 못 씁니다";
+    return;
+  }
+
+  gpsBusy = true;
+  bar.classList.add("busy");
+  txt.textContent = "위치 확인 중…";
+
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    try{
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+
+      // 1) 위치 이름 (한국어)
+      let place = "";
+      try{
+        const gr = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" +
+          lat + "&longitude=" + lon + "&localityLanguage=ko", {cache:"no-store"});
+        if (gr.ok){
+          const g = await gr.json();
+          place = g.city || g.locality || g.principalSubdivision || g.countryName || "";
+        }
+      }catch(e){}
+
+      // 2) 그 지점 날씨
+      const wr = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+        "&longitude=" + lon +
+        "&current=temperature_2m,weather_code" +
+        "&daily=temperature_2m_max,temperature_2m_min,weather_code" +
+        "&timezone=auto&forecast_days=2", {cache:"no-store"});
+      if (!wr.ok) throw new Error("wx " + wr.status);
+      const w = await wr.json();
+      const cur = w.current || {};
+      const [ico, cond] = wxInfo(cur.weather_code);
+      const hi = w.daily ? w.daily.temperature_2m_max[0] : null;
+      const lo = w.daily ? w.daily.temperature_2m_min[0] : null;
+
+      const label = place ? place + " " : "내 위치 ";
+      const text = label + Math.round(cur.temperature_2m) + "° " + ico + " " + cond +
+        (hi !== null ? " · " + Math.round(hi) + "°/" + Math.round(lo) + "°" : "");
+
+      txt.textContent = text;
+      try{ localStorage.setItem(GPS_KEY, JSON.stringify({text: text, at: Date.now()})); }catch(e){}
+    }catch(e){
+      txt.textContent = "날씨를 못 불러왔어요 · 다시 누르기";
+    }finally{
+      gpsBusy = false;
+      bar.classList.remove("busy");
+    }
+  }, (err)=>{
+    gpsBusy = false;
+    bar.classList.remove("busy");
+    if (err && err.code === 1) txt.textContent = "위치 권한이 꺼져 있어요 · 켜고 다시";
+    else txt.textContent = "위치를 못 찾았어요 · 다시 누르기";
+  }, { enableHighAccuracy:false, timeout:12000, maximumAge:300000 });
+}
+
+/* =========================================================
+   환율 (유럽중앙은행 기준, frankfurter.dev)
+   ========================================================= */
+const FX_KEY = "fxCache";
+const FX_META = {
+  EUR: { name:"유로",       sub:"유로화",     flag:"🇪🇺" },
+  CHF: { name:"스위스 프랑", sub:"프랑",       flag:"🇨🇭" },
+  USD: { name:"미국 달러",   sub:"달러",       flag:"🇺🇸" },
+  KRW: { name:"대한민국 원", sub:"원",         flag:"🇰🇷" }
+};
+let FX = null;   // { EUR:1, KRW:..., CHF:..., USD:..., at:... }
+
+function loadFxCache(){
+  try{
+    const raw = localStorage.getItem(FX_KEY);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(o && o.rates){
+      FX = o;
+      if(!FX.EUR) FX.EUR = 1;
+      renderFx(); calcFx();
+    }
+  }catch(e){}
+}
+
+function renderFx(){
+  if(!FX) return;
+  const box = document.getElementById("fxBox");
+  const note = document.getElementById("fxNote");
+  const order = ["EUR","CHF","USD"];
+
+  box.innerHTML = '<div class="fx-grid">' + order.map(code=>{
+    const m = FX_META[code];
+    const perOne = FX.KRW / FX[code];       // 1 외화 = ? 원
+    const perWon = FX[code] / FX.KRW;       // 1원 = ? 외화
+    return `
+      <div class="fx-line">
+        <div class="fx-name">${m.flag} 1 ${code}<small>${m.name}</small></div>
+        <div class="fx-val">${fmt(perOne)} 원</div>
+      </div>
+      <div class="fx-line" style="border-bottom:1px solid #eef2f8;padding-top:0">
+        <div class="fx-name" style="font-weight:600;color:var(--ink2);font-size:.75rem">1,000원</div>
+        <div class="fx-val" style="font-size:.85rem;color:#5b6b8c">${fmt(perWon*1000, 2)} ${code}</div>
+      </div>`;
+  }).join("") + "</div>";
+
+  let label = "";
+  if (FX.date && /^\d{4}-\d{2}-\d{2}$/.test(FX.date)) {
+    label = Number(FX.date.slice(5,7)) + "/" + Number(FX.date.slice(8,10));
+  } else {
+    const d = new Date(FX.at);
+    label = (d.getMonth()+1) + "/" + d.getDate();
+  }
+  note.textContent = "유럽중앙은행 기준 " + label +
+    " 환율 · 실제 환전·카드 결제에는 수수료가 붙습니다";
+}
+
+function fmt(n, digits){
+  if (n === null || n === undefined || isNaN(n)) return "-";
+  if (digits !== undefined) return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  if (n >= 100) return Math.round(n).toLocaleString("ko-KR");
+  return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+async function loadFx(){
+  const box = document.getElementById("fxBox");
+  const note = document.getElementById("fxNote");
+  box.innerHTML = '<div class="loading">불러오는 중…</div>';
+  note.textContent = "";
+  try{
+    const r = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW,CHF,USD", {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const j = await r.json();
+    const rates = { EUR:1 };
+    ["KRW","CHF","USD"].forEach(k=>{ if(j.rates && j.rates[k]) rates[k] = j.rates[k]; });
+    if(!rates.KRW) throw new Error("no KRW");
+    FX = { rates: rates, at: Date.now(), date: j.date || "" };
+    // 계산기가 바로 쓰도록 최상위에도 펼쳐 둔다
+    FX.EUR = 1; FX.KRW = rates.KRW; FX.CHF = rates.CHF; FX.USD = rates.USD;
+    try{ localStorage.setItem(FX_KEY, JSON.stringify(FX)); }catch(e){}
+    renderFx();
+    calcFx();
+  }catch(e){
+    box.innerHTML = '<div class="err">환율을 불러오지 못했어요. 다시 눌러 주세요.</div>';
+  }
+}
+
+function calcFx(){
+  const amtEl = document.getElementById("fxAmt");
+  const fromEl = document.getElementById("fxFrom");
+  const toEl = document.getElementById("fxTo");
+  const outEl = document.getElementById("fxOut");
+  const hintEl = document.getElementById("fxHint");
+  if(!amtEl || !outEl) return;
+
+  if(!FX){
+    outEl.textContent = "—";
+    hintEl.textContent = "환율을 먼저 불러오면 계산됩니다. 위 환율 카드에서 '환율 보기'를 눌러 주세요.";
+    return;
+  }
+  const amt = parseFloat(amtEl.value);
+  const from = fromEl.value, to = toEl.value;
+  if(isNaN(amt)){ outEl.textContent = "—"; return; }
+
+  const a = FX[from], b = FX[to];
+  if(!a || !b){ outEl.textContent = "—"; return; }
+
+  const result = amt / a * b;   // 둘 다 EUR 기준
+  if(to === "KRW") outEl.textContent = Math.round(result).toLocaleString("ko-KR") + " 원";
+  else outEl.textContent = result.toFixed(2) + " " + to;
+
+  const one = 1 / a * b;
+  if (from === "KRW") {
+    // 원 → 외화는 1,000원 기준이 읽기 쉽다
+    const per1000 = 1000 / a * b;
+    hintEl.textContent = "1,000원 = " + per1000.toFixed(2) + " " + to;
+  } else if (to === "KRW") {
+    hintEl.textContent = "1 " + from + " = " + Math.round(one).toLocaleString("ko-KR") + " 원";
+  } else {
+    hintEl.textContent = "1 " + from + " = " + one.toFixed(3) + " " + to;
+  }
+}
+
+/* =========================================================
+   일정
+   ========================================================= */
+function renderDays(){
+  const list = document.getElementById("dayList");
+  const note = document.getElementById("planNote");
+  const ti = DAYS.findIndex(d => d.date === TODAY);
+
+  if (ti >= 0){
+    note.innerHTML = "오늘은 <b>" + (ti+1) + "일차</b>입니다. 노란색 칸을 보세요.";
+  } else if (TODAY < TRIP.start){
+    const dd = Math.ceil((new Date(TRIP.start+"T00:00:00+09:00") - new Date())/86400000);
+    note.innerHTML = "출발까지 <b>D-" + dd + "</b>. 그날이 되면 그 날 칸에 색이 칠해집니다.";
+  } else {
+    note.textContent = "여행이 끝났습니다. 일정은 그대로 남겨 두었어요.";
+  }
+
+  list.innerHTML = DAYS.map((d,i)=>{
+    const isToday = d.date === TODAY;
+    const isPast = d.date < TODAY;
+    const cls = "day" + (isToday?" today":"") + (isPast?" past":"") + (isToday?" open":"");
+    const m = d.meals || {};
+    return `
+    <div class="${cls}" data-i="${i}">
+      <div class="day-h" onclick="toggleDay(${i})">
+        <div class="day-no"><b>${i+1}</b><i>일차</i></div>
+        <div class="day-mid">
+          <div class="day-date">${d.date.replace(/-/g,".")} (${d.dow})</div>
+          <div class="day-city">${d.city}</div>
+        </div>
+        ${isToday?'<div class="day-badge">오늘</div>':''}
+        <div class="day-arrow">▼</div>
+      </div>
+      <div class="day-b">
+        <ul class="tl">${(d.items||[]).map((it,j)=>`<li data-k="${i}-${j}" class="${isDone(i,j)?'done':''}">${it.t}</li>`).join("")}</ul>
+        <div class="meta">
+          <span class="chip meal">조식 ${m.b||"-"}</span>
+          <span class="chip meal">중식 ${m.l||"-"}</span>
+          <span class="chip meal">석식 ${m.d||"-"}</span>
+          ${hotelBlock(d.hotel)}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+function mapUrl(addr){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
+}
+function hotelBlock(key){
+  const h = HOTELS[key];
+  if (!h) return "";
+  return `
+    <div class="hotelbox">
+      <div class="hb-top">
+        <span class="hb-ico">🛏</span>
+        <div class="hb-name">${h.name} <span class="hb-en">${h.en}</span></div>
+      </div>
+      <div class="hb-addr">${h.addr}</div>
+      <div class="hb-act">
+        <a class="hb-btn" href="tel:${h.tel}">📞 전화</a>
+        <a class="hb-btn" href="${mapUrl(h.addr)}" target="_blank" rel="noopener">🗺 지도</a>
+      </div>
+    </div>`;
+}
+
+/* =========================================================
+   일정 완료 체크 (폰에 저장, 데이터 없이도 유지)
+   ========================================================= */
+const DONE_KEY = "tripDone";
+function loadDone(){
+  try{ return JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; }catch(e){ return {}; }
+}
+function isDone(di, ii){
+  return !!loadDone()[di + "-" + ii];
+}
+function toggleDone(key){
+  const o = loadDone();
+  if (o[key]) delete o[key]; else o[key] = { v:1, at: Date.now() };
+  try{ localStorage.setItem(DONE_KEY, JSON.stringify(o)); }catch(e){}
+  document.querySelectorAll('li[data-k="' + key + '"]').forEach(el => {
+    el.classList.toggle("done", !!o[key]);
+  });
+}
+function bindTicks(){
+  document.addEventListener("click", function(ev){
+    const li = ev.target.closest ? ev.target.closest("li[data-k]") : null;
+    if (!li) return;
+    // 접힌 카드 헤더를 눌러 펼치는 동작과 겹치지 않게
+    if (ev.target.closest(".day-h")) return;
+    toggleDone(li.dataset.k);
+  });
+}
+
+function toggleDay(i){
+  const el = document.querySelector('.day[data-i="'+i+'"]');
+  if(el) el.classList.toggle("open");
+}
+
+/* 오늘 일정 */
+function renderNow(){
+  const box = document.getElementById("nowBox");
+  const i = DAYS.findIndex(d => d.date === TODAY);
+  if (i >= 0){
+    const d = DAYS[i];
+    box.innerHTML = `
+      <div style="font-size:1.12rem;font-weight:900;letter-spacing:-.02em">${i+1}일차 · ${d.city}</div>
+      <ul class="tl" style="margin-top:.5rem">
+        ${(d.items||[]).slice(0,4).map((it,j)=>`<li data-k="${i}-${j}" class="${isDone(i,j)?'done':''}">${it.t}</li>`).join("")}
+      </ul>
+      <div class="card-note" style="margin-top:.5rem">전체 일정은 <b>일정</b> 탭에서 보세요.</div>`;
+  } else if (TODAY < TRIP.start){
+    box.innerHTML = `
+      <div style="font-size:1.12rem;font-weight:900;letter-spacing:-.02em">아직 출발 전입니다</div>
+      <div class="card-note" style="margin-top:.35rem;font-size:.9rem">
+        12월 8일(화) 오후 2시 5분, 인천에서 출발합니다.<br>출발일이 되면 그날 일정이 여기 나옵니다.
+      </div>`;
+  } else {
+    box.innerHTML = `<div style="font-size:1.05rem;font-weight:800">여행이 끝났습니다</div>
+      <div class="card-note" style="margin-top:.3rem">일정 탭에서 전체 기록을 볼 수 있어요.</div>`;
+  }
+}
+
+/* =========================================================
+   연락처
+   ========================================================= */
+function renderContacts(){
+  document.getElementById("embBox").innerHTML = EMBASSIES.map(e=>`
+    <div class="crow">
+      <div class="ico">🏛</div>
+      <div class="txt">
+        <div class="nm">${e.country} · ${e.city}</div>
+        <div class="ds">${e.telShow}</div>
+        <div class="ds">야간·휴일 ${e.emgShow}</div>
+      </div>
+      <a class="call" href="tel:${e.emg}">긴급</a>
+    </div>`).join("");
+
+  const box = document.getElementById("agencyBox");
+  if (AGENCY.length){
+    box.innerHTML = AGENCY.map(a=>`
+      <div class="crow">
+        <div class="ico">${a.ico||"🧭"}</div>
+        <div class="txt">
+          <div class="nm">${a.name}</div>
+          <div class="ds">${a.desc||""}</div>
+        </div>
+        ${a.tel?`<a class="call" href="tel:${a.tel}">전화</a>`:
+          a.url?`<a class="call alt" href="${a.url}" target="_blank" rel="noopener">열기</a>`:""}
+      </div>`).join("");
+  } else {
+    box.innerHTML = `<div class="card-note">가이드 연락처를 확인해서 넣을게요.</div>`;
+  }
+}
+
+/* =========================================================
+   숙소 목록 (연락처 탭)
+   ========================================================= */
+function renderHotels(){
+  const box = document.getElementById("hotelList");
+  if (!box) return;
+  const seen = [];
+  DAYS.forEach(d => { if (d.hotel && !seen.includes(d.hotel)) seen.push(d.hotel); });
+
+  box.innerHTML = seen.map(k => {
+    const h = HOTELS[k];
+    if (!h) return "";
+    return `
+      <div class="hrow">
+        <div class="hrow-city">${h.city}</div>
+        <div class="hrow-name">${h.name}</div>
+        <div class="hrow-en">${h.en}</div>
+        <div class="hrow-addr">${h.addr}</div>
+        <div class="hrow-act">
+          <a class="hb-btn" href="tel:${h.tel}">📞 ${h.telShow}</a>
+          <a class="hb-btn" href="${mapUrl(h.addr)}" target="_blank" rel="noopener">🗺 지도</a>
+        </div>
+      </div>`;
+  }).join("") + '<div class="card-note" style="margin-top:.7rem">실제 호텔은 출발 1일 전에 확정됩니다. 같은 등급의 다른 호텔로 바뀔 수 있어요.</div>';
+}
+
+/* =========================================================
+   유의사항
+   ========================================================= */
+function renderNotices(){
+  const el = document.getElementById("noticeList");
+  if (el) el.innerHTML = NOTICES.map(n => "<li>" + n + "</li>").join("");
+}
+
+/* =========================================================
+   탭 · 글씨 크기
+   ========================================================= */
+function initTabs(){
+  const tabs = document.querySelectorAll(".tab");
+  const panes = document.querySelectorAll(".pane");
+  tabs.forEach(t=>{
+    t.addEventListener("click",()=>{
+      tabs.forEach(x=>x.classList.remove("on"));
+      panes.forEach(x=>x.classList.remove("on"));
+      t.classList.add("on");
+      const p = document.getElementById(t.dataset.pane);
+      if(p) p.classList.add("on");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+function initFontSize(){
+  const html = document.documentElement;
+  try{
+    if (localStorage.getItem("tripBig") === "1") html.dataset.big = "1";
+  }catch(e){}
+  document.getElementById("fsBtn").addEventListener("click",()=>{
+    const on = html.dataset.big === "1";
+    if(on){ delete html.dataset.big; } else { html.dataset.big = "1"; }
+    try{
+      const v = on ? "0" : "1";
+      localStorage.setItem("tripBig", v);
+      localStorage.setItem("tripBig.at", String(Date.now()));
+    }catch(e){}
+  });
+}
+
+/* =========================================================
+   시작
+   ========================================================= */
+document.addEventListener("DOMContentLoaded",()=>{
+  renderHeader(); renderFlights(); renderDays(); renderNow(); renderContacts(); renderHotels(); renderNotices();
+  initTabs(); initFontSize(); bindTicks(); tick(); setInterval(tick,1000);
+  // 데이터가 끊겨도 열리도록 페이지를 저장해 두는 서비스 워커
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+
+  /* ---- 홈 화면에 추가 ---- */
+  (function initInstall(){
+    const card = document.getElementById("installCard");
+    const btn = document.getElementById("installBtn");
+    const iosBox = document.getElementById("installIos");
+    const closeBtn = document.getElementById("installClose");
+    if (!card) return;
+
+    // 이미 앱처럼 열려 있으면(홈 화면에서 실행) 안내를 띄우지 않는다
+    const standalone = window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const dismissed = localStorage.getItem("installDismissed") === "1";
+    let deferred = null;
+
+    function show(){ if (!standalone && !dismissed) card.style.display = "block"; }
+    function hide(){ card.style.display = "none"; }
+
+    if (isIOS) {
+      // 아이폰: 설치 버튼 대신 사파리 공유 안내를 보여 준다
+      btn.style.display = "none";
+      iosBox.style.display = "block";
+      if (isAndroid === false) show();
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      btn.textContent = "홈 화면에 추가하기";
+      show();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      localStorage.setItem("installDismissed", "1");
+      hide();
+    });
+
+    btn.addEventListener("click", async () => {
+      if (!deferred) {
+        // 크롬이 설치 창을 안 띄워 주는 경우(이미 설치됨 등)
+        btn.textContent = "이미 추가되어 있어요";
+        setTimeout(hide, 1800);
+        return;
+      }
+      deferred.prompt();
+      try {
+        const choice = await deferred.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          localStorage.setItem("installDismissed", "1");
+          hide();
+        }
+      } catch (err) {}
+      deferred = null;
+    });
+
+    closeBtn.addEventListener("click", () => {
+      localStorage.setItem("installDismissed", "1");
+      hide();
+    });
+
+    // 크롬(안드로이드)은 beforeinstallprompt 가 늦게 올 수 있어 잠시 뒤에도 한 번 확인
+    setTimeout(() => { if (isIOS || isAndroid) show(); }, 1500);
+  })();
+
+  // 새로고침: 저장된 옛 화면을 지우고 새로 받아 온다
+  document.getElementById("reloadBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("reloadBtn");
+    btn.classList.add("spin");
+    try{
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) await reg.update();
+      }
+    }catch(e){}
+    location.replace(location.pathname + "?v=" + Date.now());
+  });
+
+  // 날씨는 자동으로 부르지 않는다 (해외 데이터 절약)
+  document.getElementById("btnWx").addEventListener("click",()=>{
+    document.getElementById("btnWx").textContent = "새로고침";
+    loadWeather();
+  });
+  // 마지막으로 받아 둔 날씨가 있으면 그것만 보여 준다 (네트워크 요청 없음)
+  showCachedWeather();
+
+  // 환율: 자동 호출하지 않고 버튼을 눌렀을 때만
+  document.getElementById("btnFx").addEventListener("click",()=>{
+    document.getElementById("btnFx").textContent = "새로고침";
+    loadFx();
+  });
+  loadFxCache();
+
+  // GPS 날씨: 저장된 값만 먼저 보여 주고, 누를 때만 위치를 잡는다
+  gpsShowSaved();
+  document.getElementById("gpsBar").addEventListener("click", gpsWeather);
+
+  // 계산기 입력
+  ["fxAmt","fxFrom","fxTo"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){ el.addEventListener("input", calcFx); el.addEventListener("change", calcFx); }
+  });
+  document.getElementById("fxSwap").addEventListener("click",()=>{
+    const f = document.getElementById("fxFrom");
+    const t = document.getElementById("fxTo");
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    calcFx();
+  });
+
+  let last = TODAY;
+  setInterval(()=>{
+    const n = ymd(new Date());
+    if(n !== last){ last = n; location.reload(); }
+  }, 60000);
+});
+</script>
+<script>
+/* ===== 유로 여행 안내 — 일정 체크 기기 간 동기화 (2026-12-08) ===== */
+(function () {
+  'use strict';
+  var CLOUD = 'https://loa-sync-default-rtdb.asia-southeast1.firebasedatabase.app/eurotrip.json';
+  var DONE_KEY = 'tripDone';
+  var PREF_KEYS = ['tripBig'];
+  var timer = null, applying = false, lastSaved = null;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function repaint() {
+    try {
+      if (typeof renderDays === 'function') renderDays();
+      if (typeof renderNow === 'function') renderNow();
+    } catch (e) {}
+  }
+
+  /* ---- 완료 체크 읽기/쓰기 (항목마다 시각을 남겨 기기 간 병합한다) ---- */
+  function readDone() {
+    var raw = lsGet(DONE_KEY), o;
+    try { o = JSON.parse(raw || '{}') || {}; } catch (e) { o = {}; }
+    return o;
+  }
+  function norm(v) {
+    if (!v) return null;
+    if (typeof v === 'object') return { v: 1, at: Number(v.at) || 0 };
+    return { v: 1, at: 0 }; /* 예전 형식(1)은 시각 없음 */
+  }
+  window.__euroDone = readDone;
+  window.__euroSetDone = function (key, on) {
+    var o = readDone();
+    if (on) o[key] = { v: 1, at: Date.now() };
+    else delete o[key];
+    lsSet(DONE_KEY, JSON.stringify(o));
+    repaint();
+    queue();
+  };
+
+  /* ---- 병합 ---- */
+  function localDone() {
+    var o = readDone(), out = {};
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) {
+      var n = norm(o[k]);
+      if (n) out[k] = n;
+    }
+    return out;
+  }
+
+  function applyRemote(remote) {
+    if (!remote) return;
+    var changed = false;
+
+    if (remote.done) {
+      var mine = localDone(), out = {}, k;
+      for (k in mine) if (Object.prototype.hasOwnProperty.call(mine, k)) out[k] = mine[k];
+      for (k in remote.done) {
+        if (!Object.prototype.hasOwnProperty.call(remote.done, k)) continue;
+        var r = norm(remote.done[k]);
+        if (!r) continue;
+        if (!out[k] || r.at > out[k].at) { out[k] = r; changed = true; }
+      }
+      if (changed) {
+        applying = true;
+        lsSet(DONE_KEY, JSON.stringify(out));
+        applying = false;
+      }
+    }
+
+    if (remote.prefs) {
+      PREF_KEYS.forEach(function (key) {
+        var r = remote.prefs[key];
+        if (!r || typeof r.at !== 'number') return;
+        var mine = lsGet(key);
+        var mineAt = Number(lsGet(key + '.at')) || 0;
+        if (r.at > mineAt && String(r.v) !== String(mine)) {
+          applying = true;
+          lsSet(key, String(r.v));
+          lsSet(key + '.at', String(r.at));
+          applying = false;
+          if (key === 'tripBig') {
+            var html = document.documentElement;
+            if (String(r.v) === '1') html.dataset.big = '1'; else delete html.dataset.big;
+          }
+          changed = true;
+        }
+      });
+    }
+
+    if (changed) repaint();
+  }
+
+  function push() {
+    var done = localDone();
+    var prefs = {};
+    PREF_KEYS.forEach(function (k) {
+      var v = lsGet(k);
+      if (v === null) return;
+      prefs[k] = { v: v, at: Number(lsGet(k + '.at')) || 0 };
+    });
+    fetch(CLOUD + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (remote) {
+        var merged = { done: {}, prefs: {} }, k;
+        if (remote && remote.done) for (k in remote.done) {
+          if (Object.prototype.hasOwnProperty.call(remote.done, k)) merged.done[k] = remote.done[k];
+        }
+        for (k in done) if (Object.prototype.hasOwnProperty.call(done, k)) {
+          var r = merged.done[k] ? norm(merged.done[k]) : null;
+          if (!r || done[k].at >= r.at) merged.done[k] = done[k];
+        }
+        if (remote && remote.prefs) for (k in remote.prefs) {
+          if (Object.prototype.hasOwnProperty.call(remote.prefs, k)) merged.prefs[k] = remote.prefs[k];
+        }
+        for (k in prefs) if (Object.prototype.hasOwnProperty.call(prefs, k)) {
+          var rp = merged.prefs[k];
+          if (!rp || (prefs[k].at || 0) >= (rp.at || 0)) merged.prefs[k] = prefs[k];
+        }
+        var stamp = new Date().toISOString();
+        return fetch(CLOUD, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ v: 1, savedAt: stamp, done: merged.done, prefs: merged.prefs })
+        }).then(function (r) { if (r.ok) lastSaved = stamp; });
+      })
+      .catch(function () {});
+  }
+
+  function queue() { clearTimeout(timer); timer = setTimeout(push, 1000); }
+
+  /* 체크가 바뀌면 자동으로 올린다 */
+  var origSet = localStorage.setItem;
+  localStorage.setItem = function (k, v) {
+    var r = origSet.call(localStorage, k, v);
+    if (!applying && (k === DONE_KEY || PREF_KEYS.indexOf(k) !== -1)) queue();
+    return r;
+  };
+
+  function pullOnce() {
+    return fetch(CLOUD + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (remote) {
+        if (remote && remote.savedAt) lastSaved = remote.savedAt;
+        applyRemote(remote);
+      });
+  }
+
+  if (typeof EventSource !== 'undefined') {
+    var es = null, retry = null;
+    function open() {
+      if (es) return;
+      try { es = new EventSource(CLOUD); } catch (e) { return; }
+      es.addEventListener('put', function (ev) {
+        try {
+          var o = JSON.parse(ev.data);
+          if (!o || !o.data) return;
+          if (o.data.savedAt && o.data.savedAt === lastSaved) return;
+          lastSaved = o.data.savedAt || lastSaved;
+          applyRemote(o.data);
+        } catch (e) {}
+      });
+      es.onerror = function () {
+        try { es.close(); } catch (e) {}
+        es = null; clearTimeout(retry); retry = setTimeout(open, 5000);
+      };
+    }
+    open();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      open(); pullOnce();
+    });
+  }
+
+  /* 시작할 때 한 번 받아 온다. 앱이 먼저 그려져도 곧 최신으로 맞춰진다 */
+  setTimeout(pullOnce, 80);
+  window.__euroSyncNow = pullOnce;
+})();
+</script>
+
+</body>
+</html>
